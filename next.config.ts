@@ -82,6 +82,15 @@ const nextConfig: NextConfig = {
         destination: "/cursos/prova-digital-no-processo-penal",
         permanent: false,
       },
+      // 03/12/2026: endereços do WordPress antigo (KingHost) que não existem
+      // no site novo — o domínio passa a apontar para a Vercel. Os posts
+      // (/blog/<slug>/) já batem com o site novo.
+      { source: "/quem-somos", destination: "/sobre", permanent: true },
+      { source: "/category/:path*", destination: "/blog", permanent: true },
+      { source: "/tag/:path*", destination: "/blog", permanent: true },
+      { source: "/author/:path*", destination: "/sobre", permanent: true },
+      { source: "/wp-admin/:path*", destination: "/", permanent: false },
+      { source: "/feed", destination: "/blog/feed.xml", permanent: true },
     ];
   },
   images: {
