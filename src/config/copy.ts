@@ -144,7 +144,7 @@ export const copy = {
       title: "Prova Digital no",
       titleEmphasis: "Processo Penal",
       priceDisplay: "297",
-      priceSuffix: ",00",
+      priceSuffix: ",90",
       note: `10 aulas gravadas, ${ACESSO} de acesso e garantia de ${GARANTIA}.`,
       cta: VENDAS_ABERTAS ? "Comprar agora" : "Entrar na lista de espera",
       chips: [
@@ -288,7 +288,7 @@ export const copy = {
       `Acesso por ${ACESSO} a partir da compra`,
     ] as const,
     investimentoTitle: "Investimento",
-    investimentoPriceMain: "R$ 297,00",
+    investimentoPriceMain: "R$ 297,90",
     investimentoPriceInstallments: "",
     investimentoPriceLead: "",
     investimentoCheckoutNote: `Pagamento único pela ${OFERTA.plataforma}: PIX, boleto ou cartão.`,

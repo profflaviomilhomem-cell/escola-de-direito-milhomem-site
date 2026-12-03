@@ -32,7 +32,7 @@ export const produtosEscola: readonly ProdutoEscola[] = [
     // Medido nos arquivos de vídeo em 04/08/2026: 2h47min37s nas 10 aulas. O valor
     // anterior ("60–80 h") não correspondia a nada verificável.
     cargaHoraria: "10 aulas · 2h47",
-    ticketLabel: "R$ 297,00",
+    ticketLabel: "R$ 297,90",
     href: CURSO_PRINCIPAL_PATH,
   },
   /*

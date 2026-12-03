@@ -67,7 +67,7 @@ const PRODUCT = {
     "cadeia de custódia e prática no processo penal contemporâneo.",
   coverGradient: { from: NAVY, via: "#0c0a38", to: CARBON, angle: 135 },
   type: "COHORT",
-  priceCents: 29700,
+  priceCents: 29790, // = preço da Eduzz (03/12/2026)
   publishStatus: "PUBLISHED",
 };
 

@@ -116,7 +116,7 @@ export function edicaoLancamentoCourseLd({
     author: { "@id": PROFESSOR_ID },
     offers: {
       "@type": "Offer",
-      price: ((priceCents ?? 29700) / 100).toFixed(2),
+      price: ((priceCents ?? 29790) / 100).toFixed(2),
       priceCurrency: "BRL",
       availability: VENDAS_ABERTAS
         ? "https://schema.org/InStock"
