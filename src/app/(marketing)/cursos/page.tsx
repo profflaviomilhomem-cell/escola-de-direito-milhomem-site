@@ -8,7 +8,7 @@ import { fmTitleClamp } from "@/lib/ui/fm-title-clamp";
 export const metadata: Metadata = {
   title: "Cursos",
   description:
-    "Cursos da Escola Flávio Milhomem — Prova Digital no Processo Penal, cohort da Edição Lançamento, para quem atua no processo penal.",
+    "Cursos da Escola Flávio Milhomem — Prova Digital no Processo Penal, curso gravado para quem atua no processo penal.",
   alternates: { canonical: "/cursos" },
 };
 
@@ -35,9 +35,8 @@ export default async function CursosPage() {
             restrita por cadastro incompleto. Indicar um curso que ninguém
             consegue comprar é pior do que não indicar nada. Volta quando o
             cadastro for regularizado — ver `data/produtos-escola.ts`. */}
-        A Escola oferece um único curso nesta edição: Prova Digital no Processo
-        Penal, voltado ao público profissional, no cohort inaugural da Edição
-        Lançamento.
+        A Escola oferece hoje um curso: Prova Digital no Processo Penal, gravado
+        e voltado ao público profissional.
         {fromDatabase ? (
           <span className="text-paper-600 mt-2 block text-sm">
             Catálogo sincronizado com os cursos publicados no painel do

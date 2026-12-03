@@ -8,6 +8,7 @@ import { TestimonialsSection } from "@/components/marketing/testimonials-section
 import { YoutubeEmbed } from "@/components/marketing/youtube-embed";
 import { copy } from "@/config/copy";
 import { siteConfig } from "@/config/site";
+import { destinoCompra } from "@/config/vendas";
 import { provaDigitalModulosPublicos } from "@/data/curso-prova-digital-publico";
 import type { CohortVagas } from "@/lib/marketing/catalog";
 import type { FaqItem } from "@/lib/marketing/curso-faq";
@@ -78,7 +79,7 @@ export function EdicaoLancamentoLanding({
             {ed.ctaInvestimento}
           </a>
           <Link
-            href="/newsletter?source=edicao-lancamento"
+            href={destinoCompra("edicao-lancamento")}
             className="border-amber text-amber border px-6 py-3 font-mono text-[12px] tracking-[0.16em] uppercase"
           >
             {ed.ctaLista}
@@ -93,14 +94,12 @@ export function EdicaoLancamentoLanding({
       </header>
 
       {/* Barra de oferta fixa — some enquanto #investimento está na tela. */}
-      {/* 24/08/2026: a barra tem UM destino só, e ele é o mesmo do CTA de
-          investimento. Com as inscrições suspensas (adiamento), esse destino é a
-          lista — não o checkout, que responde "pagamento indisponível".
-          Voltar para `/checkout/<CURSO_PRINCIPAL_SLUG>` quando vendas abrirem,
-          junto com o CTA do bloco de investimento. */}
+      {/* A barra tem UM destino só, o mesmo do CTA de investimento:
+          `destinoCompra()` — checkout da Eduzz quando o link existe, lista de
+          espera antes disso (03/12/2026). */}
       <StickyOfertaBar
         priceLabel={priceLabel}
-        href="/newsletter?source=edicao-lancamento-barra"
+        href={destinoCompra("edicao-lancamento-barra")}
         cta={ed.investimentoCta}
         note={ed.barraOfertaNote}
       />
@@ -410,11 +409,8 @@ export function EdicaoLancamentoLanding({
           </p>
         ) : null}
         <p className="text-paper-600 mt-4 text-sm">{ed.investimentoGarantia}</p>
-        {/* 21/08/2026: inscrições suspensas (lançamento adiado) — o CTA do
-            investimento vai para a lista de espera, não para o checkout.
-            Voltar para `/checkout/<CURSO_PRINCIPAL_SLUG>` quando vendas abrirem. */}
         <Link
-          href="/newsletter?source=edicao-lancamento-investimento"
+          href={destinoCompra("edicao-lancamento-investimento")}
           className="bg-amber text-carbon mt-8 inline-block px-6 py-3 font-mono text-[12px] tracking-[0.16em] uppercase"
         >
           {ed.investimentoCta}
@@ -473,7 +469,7 @@ export function EdicaoLancamentoLanding({
           </p>
         ) : null}
         <Link
-          href="/newsletter?source=edicao-lancamento-rodape"
+          href={destinoCompra("edicao-lancamento-rodape")}
           className="border-amber text-amber mt-6 inline-block border px-8 py-3 font-mono text-[12px] tracking-[0.16em] uppercase"
         >
           {ed.fechamentoCta}

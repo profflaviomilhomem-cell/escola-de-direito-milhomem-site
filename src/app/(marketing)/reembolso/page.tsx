@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
 export const metadata: Metadata = {
   title: "Política de Reembolso",
   description:
-    "Política de Reembolso da Escola Flávio Milhomem — 15 dias incondicionais e regras pós-prazo.",
+    "Política de Reembolso da Escola Flávio Milhomem — 7 dias de garantia, pedido pela Eduzz.",
   alternates: { canonical: "/reembolso" },
 };
 
@@ -19,52 +19,38 @@ export default function ReembolsoPage() {
     <LegalPage
       eyebrow="Política institucional"
       title="Política de Reembolso"
-      lastUpdated="08 de maio de 2026"
+      lastUpdated="03 de dezembro de 2026"
       draftNotice="Documento em revisão pela assessoria jurídica. A redação final pode ajustar termos sem alterar as garantias abaixo."
       sections={[
         {
-          id: "garantia-15-dias",
+          id: "garantia-7-dias",
           number: 1,
-          title: "15 dias incondicionais",
+          title: "7 dias de garantia",
           body: (
             <>
               <p>
-                Você tem 15 dias corridos a partir da matrícula para solicitar
-                reembolso integral, sem precisar justificar. Esse prazo combina
-                a garantia do art. 49 do Código de Defesa do Consumidor com a
-                política institucional da Escola.
+                Você tem 7 dias corridos a partir da compra para pedir o
+                reembolso integral, sem precisar justificar, como garante o art.
+                49 do Código de Defesa do Consumidor.
               </p>
               <p className="mt-4">
-                Nesse período, qualquer aluno pode cancelar e receber 100% do
-                valor pago de volta — pelo mesmo meio do pagamento.
+                Nesse período, você recebe 100% do valor pago de volta, pelo
+                mesmo meio do pagamento.
               </p>
             </>
           ),
         },
         {
-          id: "apos-15-dias",
+          id: "apos-7-dias",
           number: 2,
-          title: "Após 15 dias",
+          title: "Depois de 7 dias",
           body: (
-            <>
-              <p>
-                Entre o 16º e o 90º dia, oferecemos reembolso proporcional ao
-                conteúdo ainda não entregue, descontados os módulos já
-                liberados. A regra padrão da Edição Lançamento é:
-              </p>
-              <ul className="mt-4 ml-6 list-disc space-y-2">
-                <li>até 30% do conteúdo entregue: reembolso de 70%;</li>
-                <li>entre 30% e 60% do conteúdo: reembolso de 40%;</li>
-                <li>
-                  acima de 60% do conteúdo: sem reembolso, mas mantemos seu
-                  acesso até o fim do programa.
-                </li>
-              </ul>
-              <p className="mt-4">
-                Após 90 dias, o reembolso é avaliado caso a caso (mudança de
-                quadro de saúde, transferência funcional etc.).
-              </p>
-            </>
+            <p>
+              Todo o conteúdo do curso fica disponível desde o primeiro dia. Por
+              isso, depois dos 7 dias de garantia não há reembolso automático.
+              Situações excepcionais (por exemplo, problema de saúde) podem ser
+              avaliadas caso a caso pelo e-mail abaixo.
+            </p>
           ),
         },
         {
@@ -74,19 +60,12 @@ export default function ReembolsoPage() {
           body: (
             <>
               <p>
-                O jeito mais rápido é pela sua conta: acesse{" "}
-                <a
-                  className="text-amber underline-offset-2 hover:underline"
-                  href="/aluno/minha-conta"
-                >
-                  Minha conta
-                </a>
-                , localize o pedido em <em>“Pedidos”</em> e clique em{" "}
-                <em>“Solicitar reembolso”</em>. A solicitação chega direto para
-                a nossa equipe, com o valor elegível já calculado.
+                A compra é feita e processada pela Eduzz. O jeito mais rápido é
+                pedir o reembolso pela própria Eduzz, na sua área de compras,
+                com o e-mail usado na compra.
               </p>
               <p className="mt-4">
-                Prefere e-mail? Escreva para{" "}
+                Se preferir, escreva para{" "}
                 <a
                   className="text-amber underline-offset-2 hover:underline"
                   href={`mailto:${siteConfig.contact.email}`}
@@ -94,8 +73,7 @@ export default function ReembolsoPage() {
                   {siteConfig.contact.email}
                 </a>{" "}
                 com o assunto <em>“Reembolso · [seu nome]”</em>, informando o
-                e-mail usado na matrícula e a forma de pagamento original. Não
-                precisa anexar comprovante — localizamos pelo Pagar.me.
+                e-mail usado na compra. Não precisa anexar comprovante.
               </p>
             </>
           ),
@@ -105,20 +83,11 @@ export default function ReembolsoPage() {
           number: 4,
           title: "Prazo de devolução",
           body: (
-            <ul className="ml-6 list-disc space-y-2">
-              <li>
-                <strong>Cartão de crédito</strong>: estorno em até 2 ciclos da
-                fatura, conforme a operadora (até 60 dias).
-              </li>
-              <li>
-                <strong>PIX</strong>: devolução em até 5 dias úteis na chave
-                cadastrada na compra.
-              </li>
-              <li>
-                <strong>Boleto</strong>: depósito em conta indicada por você em
-                até 7 dias úteis após o envio dos dados bancários.
-              </li>
-            </ul>
+            <p>
+              A devolução é feita pela Eduzz, pelo mesmo meio do pagamento
+              (cartão, PIX ou boleto), nos prazos da Eduzz e da operadora do
+              cartão. No cartão, o estorno pode aparecer em até duas faturas.
+            </p>
           ),
         },
         {

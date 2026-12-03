@@ -375,11 +375,11 @@ export default function SobrePage() {
             <div className="not-prose border-amber/25 from-amber/[0.04] flex flex-col gap-4 rounded-lg border bg-gradient-to-br to-transparent p-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-paper font-serif text-lg md:text-xl">
-                  Ver módulos, datas e investimento
+                  Ver módulos e investimento
                 </p>
                 <p className="text-paper-600 mt-1 max-w-md text-sm leading-relaxed">
-                  A página de cursos liga esta biografia ao que de facto vai
-                  estudar na cohort.
+                  A página de cursos liga esta biografia ao que você vai estudar
+                  no curso.
                 </p>
               </div>
               <Link

@@ -21,7 +21,7 @@ export default function PrivacidadePage() {
     <LegalPage
       eyebrow="LGPD · Lei 13.709/2018"
       title="Política de Privacidade"
-      lastUpdated="14 de agosto de 2026"
+      lastUpdated="03 de dezembro de 2026"
       draftNotice="Documento em revisão pela assessoria jurídica. A redação final pode ajustar termos sem alterar a estrutura abaixo."
       sections={[
         {
@@ -64,8 +64,8 @@ export default function PrivacidadePage() {
                 </li>
                 <li>
                   <strong>Pagamento</strong>: dados de cartão e CPF/CNPJ
-                  tratados pela Pagar.me; só recebemos identificadores de
-                  transação.
+                  tratados pela Eduzz, que processa a compra e entrega o curso;
+                  só recebemos nome, e-mail e a situação da compra.
                 </li>
                 <li>
                   <strong>Navegação</strong>: páginas visitadas, origem
@@ -121,11 +121,14 @@ export default function PrivacidadePage() {
                 para entregar o serviço:
               </p>
               <ul className="mt-4 ml-6 list-disc space-y-2">
-                <li>Pagar.me — processamento de pagamento (CNPJ próprio).</li>
+                <li>
+                  Eduzz — processamento de pagamento e área de alunos (CNPJ
+                  próprio).
+                </li>
                 <li>Resend — envio de e-mail transacional e newsletter.</li>
                 <li>Vercel — hospedagem da aplicação.</li>
                 <li>Neon — banco de dados gerenciado.</li>
-                <li>Cloudflare — entrega de vídeo e proteção de borda.</li>
+                <li>Cloudflare — proteção de borda.</li>
                 <li>
                   PostHog — análise de uso do produto, em nuvem operada pela
                   PostHog nos Estados Unidos.
@@ -169,7 +172,7 @@ export default function PrivacidadePage() {
                 base em cláusulas contratuais de proteção firmadas com cada
                 fornecedor e no consentimento específico, quando é essa a base
                 legal aplicável. Os dados de pagamento são processados pela
-                Pagar.me, empresa brasileira, e não deixam o país por nossa
+                Eduzz, empresa brasileira, e não deixam o país por nossa
                 iniciativa.
               </p>
             </>

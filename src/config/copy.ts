@@ -9,7 +9,19 @@
  * na captação). Vínculo com o MPDFT e trajetória completa ficam em /sobre.
  *
  * DNA: `docs/adr/livro-guia-flavio.md` (Caps. 1, 1.5, 1.8, 9).
+ *
+ * 03/12/2026: a oferta deixou de ser cohort datado (1º/09, 12 semanas, encontros
+ * ao vivo, 50 vagas) e virou CURSO GRAVADO vendido e entregue pela Eduzz, com
+ * 1 ano de acesso e garantia de 7 dias. Ver `src/config/vendas.ts` — os textos
+ * que mudam quando a venda abre leem `VENDAS_ABERTAS` de lá.
+ * Papel do professor nas peças: "coordenação pedagógica e aulas" (palavras do
+ * Flávio, 25/11/2026). Não usar "conduz"/"conduzido por".
  */
+
+import { OFERTA, VENDAS_ABERTAS } from "./vendas";
+
+const ACESSO = `${OFERTA.acessoMeses} meses`;
+const GARANTIA = `${OFERTA.garantiaDias} dias`;
 
 export const copy = {
   legal: {
@@ -34,9 +46,9 @@ export const copy = {
   site: {
     tagline: "Direito criminal pela perspectiva da acusação",
     pvuShort:
-      "Cohorts com método, leitura de fontes e linguagem de tribunal — o ângulo da acusação explicado por quem leciona e publica no tema há 30 anos.",
+      "Cursos com método, leitura de fontes e linguagem de tribunal — o ângulo da acusação explicado por quem leciona e publica no tema há 30 anos.",
     description:
-      "Escola Flávio Milhomem — escola de direito criminal. Programas de direito penal e processo penal pela perspectiva da acusação, conduzidos por Flávio Milhomem, professor e autor, com formação na Universidade Católica Portuguesa e na École Nationale de la Magistrature.",
+      "Escola Flávio Milhomem — escola de direito criminal. Programas de direito penal e processo penal pela perspectiva da acusação, com coordenação pedagógica e aulas de Flávio Milhomem, professor e autor, com formação na Universidade Católica Portuguesa e na École Nationale de la Magistrature.",
   },
 
   professor: {
@@ -63,13 +75,11 @@ export const copy = {
 
   home: {
     hero: {
-      // 24/08/2026 (decisão do Carlos): a turma volta a ser datada em 1º de
-      // setembro de 2026 — a mesma data que os e-mails de lançamento e de
-      // pós-compra já anunciam, então o site passa a falar a mesma língua que
-      // o funil. O eyebrow diz a data e NÃO diz "inscrições abertas": enquanto
-      // o checkout não tem conta Pagar.me e responde "pagamento indisponível",
-      // prometer inscrição é mandar o visitante para uma porta fechada.
-      eyebrow: "Edição Lançamento · turma começa 1º de setembro",
+      // 03/12/2026: curso gravado. Só diz "acesso imediato" quando o link da
+      // Eduzz existe — antes disso, prometer compra é porta fechada.
+      eyebrow: VENDAS_ABERTAS
+        ? "Curso gravado · acesso imediato"
+        : "Curso gravado · inscrições em breve",
       titleLine1: "A",
       titleEmphasis1: "Escola",
       titleLine2: "de direito",
@@ -85,9 +95,9 @@ export const copy = {
     },
     /** Depoimentos: ver `src/data/turma-fundadora-avaliacoes.ts` */
     testimonials: {
-      eyebrow: "Turma fundadora",
-      title: "Avaliações da",
-      titleEmphasis: "turma fundadora",
+      eyebrow: "Alunos",
+      title: "Avaliações dos",
+      titleEmphasis: "alunos",
     },
     calculadoraBand: {
       eyebrow: "Ferramenta gratuita",
@@ -122,24 +132,24 @@ export const copy = {
       ctaLabel: "Ver ementa completa",
     },
     professorSection: {
-      eyebrow: "Quem conduz a Escola",
+      eyebrow: "Coordenação pedagógica e aulas",
       titleLine1: "Flávio",
       titleEmphasis: "Milhomem",
       lead: "Flávio Milhomem leciona Direito Penal e Processo Penal há 30 anos, é autor de obras adotadas em graduação e concurso, e formou-se academicamente na Universidade Católica Portuguesa e na École Nationale de la Magistrature.",
-      body: "Você não recebe apenas videoaulas: recebe método, referências e espaço para dúvida — no formato de cohort, com fórum e encontros ao vivo na cadência do programa. Se a preparação pesa, a turma existe para sustentar o ritmo; a trajetória na carreira pública e os vínculos institucionais estão descritos com transparência na biografia.",
+      body: "Você não recebe só videoaulas soltas: recebe método, referências e um caminho em ordem — da cadeia de custódia às decisões que hoje orientam os tribunais. A trajetória na carreira pública e os vínculos institucionais estão descritos com transparência na biografia.",
       ctaLabel: "Biografia e credenciais",
     },
     cohort: {
-      eyebrow: "Edição Lançamento · turma fundadora",
+      eyebrow: "Curso gravado",
       title: "Prova Digital no",
       titleEmphasis: "Processo Penal",
       priceDisplay: "297",
       priceSuffix: ",00",
-      note: "Turma com acompanhamento no fórum e em encontros ao vivo — vagas limitadas para manter escala humana e resposta em até 72 horas.",
-      cta: "Entrar na lista da edição",
+      note: `10 aulas gravadas, ${ACESSO} de acesso e garantia de ${GARANTIA}.`,
+      cta: VENDAS_ABERTAS ? "Comprar agora" : "Entrar na lista de espera",
       chips: [
-        "Aulas em trilha semanal",
-        "Fórum com resposta em até 72h",
+        "10 aulas · 2h47",
+        `${ACESSO} de acesso`,
         "Certificado de conclusão",
       ] as const,
     },
@@ -164,18 +174,18 @@ export const copy = {
     // cronograma. A data venceu: um carimbo "INÍCIO 11 AGO" na home em 26/08
     // é o marco vencido que aquela limpeza existia para evitar. O rótulo passa
     // a morar aqui — para voltar a datar, basta trocar a string.
-    startLabel: "EM BREVE",
-    startLabelShort: "EM BREVE",
+    startLabel: VENDAS_ABERTAS ? "ABERTO" : "EM BREVE",
+    startLabelShort: VENDAS_ABERTAS ? "ABERTO" : "EM BREVE",
   },
 
   edicaoLancamento: {
-    eyebrow: "Edição Lançamento · cohort inaugural · turma fundadora",
+    eyebrow: "Curso gravado · Escola Flávio Milhomem",
     title: "Prova Digital no",
     titleEmphasis: "Processo Penal",
-    lead: "O curso da Edição Lançamento da Escola: prova digital e cadeia de custódia pela perspectiva da acusação, em doze semanas de cohort com trilha semanal, fórum por aula e encontros ao vivo. Conduzido por Flávio Milhomem — professor, autor e docente com 30 anos em sala. Sobre formação, obras e trajetória profissional, veja a",
+    lead: "Prova digital e cadeia de custódia pela perspectiva da acusação, em 10 aulas gravadas para assistir no seu ritmo. Coordenação pedagógica e aulas de Flávio Milhomem — professor, autor e docente com 30 anos em sala. Sobre formação, obras e trajetória profissional, veja a",
     leadLinkLabel: "página Sobre",
     ctaInvestimento: "Ver investimento",
-    ctaLista: "Entrar na lista de espera",
+    ctaLista: VENDAS_ABERTAS ? "Comprar agora" : "Entrar na lista de espera",
     // Índice de âncoras (13/08/2026). Insper e Maven abrem a página de curso com
     // um índice: o leitor cético não lê em ordem, vai direto à ementa e ao preço.
     // Sem ele, esse leitor rola até cansar e sai.
@@ -186,15 +196,14 @@ export const copy = {
       { href: "#investimento", label: "Investimento" },
       { href: "#faq", label: "Perguntas" },
     ] as const,
-    // Faixa de números do hero (13/08/2026). REGRA: só entra número MEDIDO.
-    // 12 semanas e 4 encontros vêm do formato decidido em 06/08; 10 aulas e 2h47
-    // foram medidos com ffprobe nos arquivos em 04/08; 50 é o teto da turma
-    // declarado em `investimentoSelo`. Nada aqui é estimativa.
+    // Faixa de números do hero. REGRA: só entra número MEDIDO ou DECIDIDO.
+    // 10 aulas e 2h47 foram medidos com ffprobe em 04/08; acesso e garantia
+    // são a oferta decidida em 03/12/2026 (`vendas.ts`).
     numeros: [
-      { valor: "12", label: "semanas de turma" },
-      { valor: "10", label: "aulas gravadas · 2h47" },
-      { valor: "4", label: "encontros ao vivo" },
-      { valor: "50", label: "alunos, no máximo" },
+      { valor: "10", label: "aulas gravadas" },
+      { valor: "2h47", label: "de conteúdo" },
+      { valor: String(OFERTA.acessoMeses), label: "meses de acesso" },
+      { valor: String(OFERTA.garantiaDias), label: "dias de garantia" },
     ] as const,
     // Bloco "o problema" (13/08/2026). Nenhuma das cinco landings do benchmark
     // abre apresentando o produto: todas nomeiam a dor primeiro. Este texto
@@ -205,7 +214,7 @@ export const copy = {
     problemaBody:
       "Print de conversa, extração de celular, geolocalização, metadados: a prova digital entrou no processo penal antes de a prática forense aprender a discuti-la. Quando a defesa não sabe onde a cadeia de custódia se rompe, o laudo entra nos autos como se fosse fato — e deixa de ser discutido.",
     videoNote:
-      "Vídeo do professor no YouTube: metodologia de estudo com videoaulas e materiais em PDF — base da trilha em cohort.",
+      "Vídeo do professor no YouTube: metodologia de estudo com videoaulas e materiais em PDF — a mesma base do curso.",
     videoTitle:
       "Como usar videoaulas e PDFs para memorizar Direito — Professor Flávio Milhomem",
     pilaresTitle: "Por que esta edição",
@@ -215,8 +224,8 @@ export const copy = {
         body: "O conteúdo parte de como a denúncia se forma, como a prova é produzida e como a tese se sustenta — recorte que raramente aparece com densidade em cursos generalistas.",
       },
       {
-        title: "Cohort, não videoteca",
-        body: "Turma com início e fim definidos, fórum por aula e encontros ao vivo. Você estuda com outros alunos e com acesso ao professor na cadência prevista.",
+        title: "No seu ritmo",
+        body: `Acesso imediato depois da confirmação do pagamento, por ${ACESSO}. Você assiste quando e quantas vezes quiser, no computador ou no celular.`,
       },
       {
         title: "Conteúdo gravado",
@@ -227,11 +236,11 @@ export const copy = {
     paraQuemLead:
       "Público profissional: advogados criminalistas, delegados, membros do Ministério Público e magistrados que lidam com prova digital no processo penal — e quem quer dominar a construção da acusação, a prova e a sustentação em tribunal.",
     paraQuemSim:
-      "É para você se atua (ou quer atuar) no processo penal, busca método aplicável e valoriza turma com acesso ao professor.",
+      "É para você se atua (ou quer atuar) no processo penal e busca método aplicável à prova digital.",
     paraQuemNao:
       // Referência ao "Direito Penal em Questões, na Eduzz" removida em 04/08/2026:
       // produto inativo (conta do professor restrita). Ver `data/produtos-escola.ts`.
-      "Não é para você se espera videoteca passiva, sem participação no fórum, ou promessa de aprovação em concurso — esta edição é sobre método de trabalho no processo penal, não sobre preparação para provas objetivas.",
+      "Não é para você se procura promessa de aprovação em concurso — este curso é sobre método de trabalho no processo penal, não sobre preparação para provas objetivas.",
     // 13/08/2026 — as duas frases acima viradas em colunas. NENHUMA afirmação
     // nova: cada linha é um pedaço do que `paraQuemSim`/`paraQuemNao` já diziam.
     // O bloco "não é para você" é o que mais destoa do infoproduto comum e o mais
@@ -242,30 +251,22 @@ export const copy = {
     paraQuemSimItems: [
       "Atua — ou quer atuar — no processo penal",
       "Busca método aplicável, não teoria geral",
-      "Valoriza turma com acesso ao professor e fórum por aula",
+      "Quer entender como a acusação constrói a prova digital",
     ] as const,
     paraQuemNaoTitle: "Não é para você se",
     paraQuemNaoItems: [
-      "Espera videoteca passiva, sem participar do fórum",
       "Procura promessa de aprovação em concurso",
       "Quer preparação para prova objetiva, não método de trabalho",
     ] as const,
     ementaTitle: "Ementa do curso (10 aulas)",
-    cronogramaTitle: "Cronograma",
-    // Reordenado em 06/08/2026. O cronograma começava pelo início da turma e
-    // nunca dizia quando as inscrições abriam — quem chegasse no dia 17 não
-    // tinha como saber que estava comprando vaga numa turma que só começa em
-    // setembro. A sequência abaixo torna essa distinção explícita, que é o
-    // ponto do art. 30 do CDC: a oferta veiculada vincula, então ela precisa
-    // dizer o que o comprador recebe e quando.
+    cronogramaTitle: "O que você recebe",
     cronogramaItems: [
-      // 24/08/2026 (decisão do Carlos): início e encerramento voltam a ser
-      // datados. A linha de inscrições continua sem data porque a abertura
-      // depende da conta Pagar.me, que ainda não existe — datar o que não pode
-      // ser cumprido é o risco que o art. 30 do CDC endereça (a oferta vincula).
-      "Inscrições: abertura em breve — anunciada primeiro para quem está na lista",
-      "Início da turma: 1º de setembro de 2026",
-      "Duração: 12 semanas — encerramento previsto para 23 de novembro de 2026",
+      // 03/12/2026: sem datas de turma — o curso é gravado e o acesso é
+      // imediato depois da compra (Eduzz).
+      VENDAS_ABERTAS
+        ? "Inscrições abertas — acesso imediato após a confirmação do pagamento"
+        : "Inscrições: abertura em breve — anunciada primeiro para quem está na lista",
+      `Acesso: ${ACESSO} a partir da compra`,
       // Carga horária real, medida nos arquivos de vídeo em 04/08/2026 (2h47min37s
       // somando as 10 aulas). O texto anterior anunciava "60–80 horas", número que
       // não corresponde a nada medido — carga inflada em peça assinada por Promotor
@@ -274,64 +275,51 @@ export const copy = {
       // slides, materiais e questões), o número precisa vir de um plano de estudos
       // escrito, e esta linha muda junto com a do certificado.
       "Conteúdo gravado: 10 aulas · 2h47",
-      // Removido em 06/08/2026: "Marco presencial: 11 de agosto de 2026, Brasília
-      // (Dia do Advogado)". O site entra no ar em 17/08 — a data já teria passado
-      // quando o primeiro visitante lesse a linha, e um cronograma de curso que
-      // abre com um marco vencido queima a credibilidade do resto da página.
-      // Se o evento acontecer e o professor quiser citá-lo, o lugar é a seção de
-      // autoridade, no passado ("participou de"), nunca o cronograma da turma.
     ] as const,
     comoFuncionaTitle: "Como funciona",
-    // Cada linha aqui é oferta veiculada — art. 30 do CDC vincula o fornecedor
-    // ao que anunciou, e o público é de advogados. Só entra o que a Escola
-    // consegue cumprir. Duas observações de 06/08/2026:
-    //
-    // 1. "Liberadas semanalmente" depende de alguém publicar cada aula no
-    //    painel do professor: `Lesson.publishedAt` é liga/desliga, não há
-    //    liberação por data no código. São 12 publicações manuais ao longo da
-    //    turma. Se isso virar risco operacional, ou se automatiza, ou a linha
-    //    muda para "todas as aulas disponíveis desde o início".
-    // 2. As datas dos quatro encontros ainda não existem. Enquanto não vierem
-    //    do professor, a linha promete os encontros (que é o que vincula) sem
-    //    inventar calendário. Quando as datas chegarem, elas entram aqui e no
-    //    cronograma — e aí a cláusula de "parte indissociável" em /termos passa
-    //    a ter data publicada para se apoiar.
+    // Cada linha aqui é oferta veiculada (art. 30 do CDC vincula o fornecedor).
+    // 03/12/2026: oferta nova (curso gravado na Eduzz). Saíram as linhas de
+    // liberação semanal, fórum com prazo de resposta e encontros ao vivo —
+    // nada disso existe na entrega pela Eduzz, e oferta veiculada vincula.
     comoFuncionaItems: [
-      "Aulas gravadas liberadas semanalmente ao longo das 12 semanas",
-      "Fórum por aula, com resposta do professor em até 72 horas",
-      "Quatro encontros ao vivo ao longo do cohort — datas divulgadas na abertura da turma",
-      "Acesso à plataforma por 12 meses após o encerramento da turma",
+      `Compra pela ${OFERTA.plataforma}: PIX, boleto ou cartão`,
+      `Acesso pela área de alunos da ${OFERTA.plataforma}, com login e senha enviados por e-mail`,
+      "Todas as 10 aulas disponíveis desde o primeiro dia",
+      `Acesso por ${ACESSO} a partir da compra`,
     ] as const,
-    investimentoTitle: "Investimento · edição fundadora",
+    investimentoTitle: "Investimento",
     investimentoPriceMain: "R$ 297,00",
     investimentoPriceInstallments: "",
     investimentoPriceLead: "",
-    investimentoCheckoutNote:
-      "Valor único da turma fundadora. Pagamento via PIX ou boleto (Pagar.me).",
-    investimentoSelo: "Turma fundadora · até 50 alunos",
-    investimentoGarantia:
-      "Garantia de 15 dias incondicionais, conforme política publicada em /reembolso.",
-    // 21/08/2026: enquanto as inscrições estão suspensas (adiamento), o CTA
-    // leva para a lista de espera, não para o checkout.
-    investimentoCta: "Entrar na lista de espera",
+    investimentoCheckoutNote: `Pagamento único pela ${OFERTA.plataforma}: PIX, boleto ou cartão.`,
+    investimentoSelo: `${ACESSO} de acesso · 10 aulas`,
+    investimentoGarantia: `Garantia de ${GARANTIA}, conforme a política publicada em /reembolso.`,
+    // 03/12/2026: o destino do botão vem de `destinoCompra()` (vendas.ts) —
+    // Eduzz quando o link existe, lista de espera antes disso.
+    investimentoCta: VENDAS_ABERTAS
+      ? "Comprar agora"
+      : "Entrar na lista de espera",
     // Linha de contexto da barra fixa (13/08/2026). A barra acompanha o scroll
     // e é o único lugar onde preço e chamada aparecem juntos o tempo todo.
     // 24/08/2026: a data volta, junto com o cronograma e o hero.
-    barraOfertaNote: "Turma começa 1º de setembro",
+    barraOfertaNote: VENDAS_ABERTAS ? "Acesso imediato" : "Inscrições em breve",
     faqTitle: "Perguntas frequentes",
     faq: [
       {
-        q: "Quando começa a turma?",
+        q: "Quando eu começo?",
         // Reescrito em 06/08/2026. A resposta anterior ancorava a data no "evento
         // de 11 de agosto em Brasília" — evento anterior à entrada do site no ar
         // (17/08), que o leitor encontraria já vencido.
         // 24/08/2026: a data volta (1º/09), mas a resposta não afirma que as
         // inscrições já estão abertas — elas dependem do checkout, que ainda
         // não vende.
-        a: "A turma começa em 1º de setembro de 2026 e vai até 23 de novembro. A abertura das inscrições é anunciada primeiro para quem está na lista — quem entra nela recebe a data, o calendário completo e os acessos por e-mail antes de todo mundo.",
+        // 03/12/2026: curso gravado, sem data de turma.
+        a: VENDAS_ABERTAS
+          ? "Assim que o pagamento é confirmado. Com PIX ou cartão, o acesso chega no seu e-mail em poucos minutos; com boleto, depois da compensação (até 3 dias úteis)."
+          : "As inscrições abrem em breve. Quem está na lista é avisado primeiro, por e-mail.",
       },
       {
-        q: "Quanto tempo por semana?",
+        q: "Quanto tempo preciso ter?",
         // Reescrito em 06/08/2026. A resposta anterior dizia "entre cinco e sete
         // horas" por semana — vezes 12 semanas, são 60 a 84 horas, exatamente a
         // carga inflada que a linha do cronograma corrigiu em 04/08 (o conteúdo
@@ -339,11 +327,11 @@ export const copy = {
         // pela porta dos fundos, expresso por semana em vez de no total.
         // Regra desta página: só entra número que alguém mediu. Tempo de estudo do
         // aluno não foi medido e por isso não é anunciado como se tivesse sido.
-        a: "O conteúdo gravado soma 2h47, distribuídas em 10 aulas ao longo da turma — cerca de 15 minutos de vídeo por semana. O tempo total de dedicação depende de quanto você aprofundar nos materiais, no fórum e nas leituras indicadas.",
+        a: `O conteúdo gravado soma 2h47, em 10 aulas. Você assiste no seu ritmo, durante os ${ACESSO} de acesso. O tempo total de dedicação depende de quanto você aprofundar nos materiais e nas leituras indicadas.`,
       },
       {
         q: "Como funciona o reembolso?",
-        a: "Você tem 15 dias após a compra para solicitar reembolso integral, nos termos do Código de Defesa do Consumidor e da política da Escola.",
+        a: `Você tem ${GARANTIA} após a compra para pedir o reembolso integral, nos termos do Código de Defesa do Consumidor. O pedido é feito pela ${OFERTA.plataforma}.`,
       },
       {
         q: "Há certificado?",
@@ -351,29 +339,31 @@ export const copy = {
         // e participação previstos no regulamento da turma" — regulamento que NÃO
         // existe. O critério real está em `lib/certificates.ts`: 100% das aulas
         // concluídas. Descrever o critério que o código aplica, e só ele.
-        a: "Sim — certificado de conclusão da Escola, emitido automaticamente ao concluir as 10 aulas da trilha, com código de validação pública.",
+        a: "Sim — certificado de conclusão, emitido ao concluir as 10 aulas.",
       },
       {
         q: "O programa substitui preparatório de concurso?",
-        a: "Não. A Edição aprofunda Direito Penal e Processo Penal pela ótica da acusação; pode complementar, mas não substitui, um preparatório generalista.",
+        a: "Não. O curso aprofunda a prova digital no processo penal pela ótica da acusação; pode complementar, mas não substitui, um preparatório generalista.",
       },
     ] as const,
-    fechamentoTitle: "Entrar na Edição Lançamento",
-    fechamentoNote: "Turma inaugural da Escola Flávio Milhomem",
-    fechamentoCta: "Garantir prioridade na lista",
-    depoimentosTitle: "Avaliações da turma fundadora",
-    depoimentosLead:
-      "Relatos de alunos da edição inaugural — publicados com autorização.",
+    fechamentoTitle: "Prova Digital no Processo Penal",
+    fechamentoNote: "Curso gravado da Escola Flávio Milhomem",
+    fechamentoCta: VENDAS_ABERTAS
+      ? "Comprar agora"
+      : "Entrar na lista de espera",
+    depoimentosTitle: "Avaliações dos alunos",
+    depoimentosLead: "Relatos de alunos — publicados com autorização.",
     materiaisInclusosTitle: "Materiais inclusos",
+    // 03/12/2026: saíram apostila, mapa mental, caderno de questões e
+    // decisões anotadas — não existem (inventário de promessas de 24/08).
+    // Ficam só os slides, que existem para as 10 aulas.
     materiaisInclusos: [
-      "Apostila densa por módulo (PDF)",
-      "Mapa mental do programa",
-      "Caderno de questões comentadas",
-      "Decisões anotadas em PDF",
+      "10 aulas gravadas e editadas (2h47)",
+      "Slides de cada aula",
       "Certificado de conclusão ao concluir as 10 aulas",
     ] as const,
     // Bloco 3 — Sobre o professor (mini-bio, compliance-safe)
-    sobreTitle: "Quem conduz a Edição",
+    sobreTitle: "Quem dá as aulas",
     sobreParagraphs: [
       "Flávio Milhomem é professor de Direito Penal e Processo Penal há 30 anos e autor de obras adotadas em graduação e em preparação para concursos.",
       "Formou-se academicamente na Universidade Católica Portuguesa (mestrado em Ciências Jurídico-Criminais) e na École Nationale de la Magistrature, na França, somando três décadas de prática no sistema de justiça criminal.",
@@ -383,12 +373,11 @@ export const copy = {
     sobreCtaLabel: "Biografia e credenciais",
     // Bloco 13 — Garantia risco zero
     garantiaTitle: "Garantia de risco zero",
-    garantiaBody:
-      "Você tem 15 dias após a compra para conhecer a turma por dentro — aulas, fórum e materiais. Se concluir que não é o caminho certo agora, basta pedir: devolvemos o valor integral, sem letras miúdas, conforme a política publicada em /reembolso.",
+    garantiaBody: `Você tem ${GARANTIA} após a compra para conhecer o curso por dentro. Se concluir que não é o caminho certo agora, basta pedir: o valor é devolvido integralmente, sem letras miúdas, conforme a política publicada em /reembolso.`,
     faqExtra: [
       {
         q: "Posso assistir no celular?",
-        a: "Sim. As aulas gravadas e o fórum funcionam no navegador mobile; recomendamos desktop para leitura de PDFs extensos.",
+        a: `Sim. As aulas funcionam no navegador do celular e no aplicativo da ${OFERTA.plataforma}.`,
       },
       {
         q: "Há encontro presencial obrigatório?",
@@ -399,20 +388,20 @@ export const copy = {
         // curso para virar contexto de origem da Escola.
         // 21/08/2026: o evento de abertura foi adiado; a resposta deixa de
         // afirmar que ele aconteceu.
-        a: "Não. O cohort é inteiramente online — as doze semanas acontecem na plataforma, entre aulas gravadas, fórum e os quatro encontros ao vivo. O evento de abertura da Escola, em Brasília, terá nova data anunciada em breve, e nada do curso depende de presença física.",
+        a: "Não. O curso é inteiramente online e gravado — nada depende de presença física.",
       },
       {
         q: "Qual é o investimento?",
-        a: "{preco} em valor único da turma fundadora, com pagamento via PIX ou boleto (Pagar.me) e garantia incondicional de 15 dias, conforme a política publicada em /reembolso.",
+        a: `{preco} em pagamento único pela ${OFERTA.plataforma} (PIX, boleto ou cartão), com garantia de ${GARANTIA}, conforme a política publicada em /reembolso.`,
       },
       {
         q: "Por quanto tempo terei acesso ao conteúdo?",
-        a: "O acesso à plataforma permanece por 12 meses após o encerramento da turma — você pode rever aulas, materiais e o histórico do fórum nesse período.",
+        a: `Por ${ACESSO} a partir da compra — você pode rever as aulas quantas vezes quiser nesse período.`,
       },
       {
-        q: "Para quem é a Edição Lançamento?",
+        q: "Para quem é o curso?",
         // Idem: menção à Eduzz removida em 04/08/2026 (produto inativo).
-        a: "Para o público profissional do processo penal — advogados criminalistas, delegados, membros do Ministério Público e magistrados — que busca método aplicável e turma com acesso ao professor. Não é indicada para quem espera videoteca passiva.",
+        a: "Para o público profissional do processo penal — advogados criminalistas, delegados, membros do Ministério Público e magistrados — que busca método aplicável à prova digital.",
       },
     ] as const,
   },
@@ -420,7 +409,7 @@ export const copy = {
   contato: {
     eyebrow: "Fale com a Escola",
     title: "Contato",
-    lead: "Dúvidas sobre a Edição Lançamento, parcerias acadêmicas ou imprensa. Respondemos em até três dias úteis.",
+    lead: "Dúvidas sobre o curso, parcerias acadêmicas ou imprensa. Respondemos em até três dias úteis.",
     responseNote: "Prazo de resposta: até 3 dias úteis.",
     formTitle: "Enviar mensagem",
     formSuccess:
@@ -437,11 +426,11 @@ export const copy = {
     eyebrow: "Perguntas frequentes",
     title: "FAQ",
     titleEmphasis: "institucional",
-    lead: "Respostas diretas sobre a Escola, o professor, os cursos e o regime de magistério. Dúvidas sobre a Edição Lançamento têm seção própria na página do programa.",
+    lead: "Respostas diretas sobre a Escola, o professor, os cursos e o regime de magistério. Dúvidas sobre o curso têm seção própria na página do curso.",
     items: [
       {
         q: "O que é a Escola Flávio Milhomem?",
-        a: "É uma escola digital de Direito Penal e Processo Penal que ensina pela perspectiva da acusação — como a denúncia se forma, como a prova é produzida e como a tese se sustenta nos tribunais. Os programas funcionam em formato de cohort: turmas com início e fim definidos, fórum por aula e encontros ao vivo.",
+        a: "É uma escola digital de Direito Penal e Processo Penal que ensina pela perspectiva da acusação — como a denúncia se forma, como a prova é produzida e como a tese se sustenta nos tribunais. Os cursos são gravados, para assistir no seu ritmo.",
       },
       {
         q: "Quem é Flávio Milhomem?",
@@ -461,7 +450,7 @@ export const copy = {
       },
       {
         q: "Quais cursos a Escola oferece?",
-        a: "O programa principal é a Edição Lançamento — cohort inaugural de 12 semanas sobre cadeia de custódia e prova digital no processo penal, com início em 1º de setembro de 2026. O catálogo completo, com ementas, está na página de cursos.",
+        a: "O curso principal é Prova Digital no Processo Penal — 10 aulas gravadas sobre cadeia de custódia e prova digital. O catálogo completo, com ementas, está na página de cursos.",
       },
       {
         q: "Os cursos emitem certificado?",
@@ -471,7 +460,7 @@ export const copy = {
       },
       {
         q: "Qual é a política de reembolso?",
-        a: "Garantia incondicional de 15 dias a partir da compra, com reembolso integral — prazo superior ao mínimo legal de 7 dias do Código de Defesa do Consumidor. A política completa está publicada na página de reembolso.",
+        a: `Garantia de ${GARANTIA} a partir da compra, com reembolso integral, como prevê o Código de Defesa do Consumidor. A política completa está publicada na página de reembolso.`,
       },
       {
         q: "Que conteúdo gratuito a Escola mantém?",
@@ -539,6 +528,6 @@ export const copy = {
     credentialsLead:
       "Na carreira pública, Flávio Milhomem é Promotor de Justiça do Ministério Público do Distrito Federal e Territórios (MPDFT) desde 1996. Na docência, leciona Direito Penal e Processo Penal há 30 anos, com mestrado pela Universidade Católica Portuguesa e especialização pela École Nationale de la Magistrature francesa.",
     propostaClosing:
-      "A Escola existe para transmitir, com rigor e ética, o modo de pensar a acusação — em cohort, com materiais densos e espaço para dúvida. O magistério privado não se confunde com a função institucional.",
+      "A Escola existe para transmitir, com rigor e ética, o modo de pensar a acusação — com método, leitura de fontes e rigor. O magistério privado não se confunde com a função institucional.",
   },
 } as const;

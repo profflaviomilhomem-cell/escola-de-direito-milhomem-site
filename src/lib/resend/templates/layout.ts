@@ -13,6 +13,7 @@
  */
 
 import { siteConfig } from "@/config/site";
+import { EDUZZ_CHECKOUT_URL } from "@/config/vendas";
 
 /** Contexto de rastreamento por destinatário/passo — alimenta os wrappers. */
 export type EmailTrackContext = {
@@ -154,7 +155,9 @@ export function emailRoutes(baseUrl: string) {
     home: `${baseUrl}/`,
     curso: `${baseUrl}/cursos/prova-digital-no-processo-penal`,
     cursos: `${baseUrl}/cursos`,
-    checkout: `${baseUrl}/checkout/prova-digital-no-processo-penal`,
+    // 03/12/2026: a compra é na Eduzz; sem o link, o e-mail leva à página do curso.
+    checkout:
+      EDUZZ_CHECKOUT_URL ?? `${baseUrl}/cursos/prova-digital-no-processo-penal`,
     blog: `${baseUrl}/blog`,
     sobre: `${baseUrl}/sobre`,
     reembolso: `${baseUrl}/reembolso`,

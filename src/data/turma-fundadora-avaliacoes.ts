@@ -16,9 +16,9 @@ export type TurmaFundadoraAvaliacao = {
 };
 
 export const turmaFundadoraAvaliacoes = {
-  eyebrow: "Turma fundadora",
-  title: "Avaliações da",
-  titleEmphasis: "turma fundadora",
-  lead: "Relatos de alunos da edição inaugural — publicados com autorização e em caráter informativo sobre a experiência no cohort.",
+  eyebrow: "Alunos",
+  title: "Avaliações dos",
+  titleEmphasis: "alunos",
+  lead: "Relatos de alunos — publicados com autorização e em caráter informativo sobre a experiência no curso.",
   items: [] satisfies TurmaFundadoraAvaliacao[] as TurmaFundadoraAvaliacao[],
 } as const;

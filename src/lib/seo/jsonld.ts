@@ -9,6 +9,7 @@
  */
 import { copy } from "@/config/copy";
 import { siteConfig } from "@/config/site";
+import { VENDAS_ABERTAS } from "@/config/vendas";
 import { obrasMilhomemCatalogo } from "@/data/obras-milhomem";
 import { CURSO_PRINCIPAL_PATH } from "@/data/produtos-escola";
 
@@ -103,7 +104,7 @@ export function edicaoLancamentoCourseLd({
     "@type": "Course",
     name: "Prova Digital no Processo Penal — pela perspectiva da acusação",
     description:
-      "Curso de prova digital e cadeia de custódia no processo penal, pela perspectiva da acusação. Cohort inaugural de 12 semanas com Flávio Milhomem, com fórum por aula, encontros ao vivo e acesso ao professor.",
+      "Curso gravado de prova digital e cadeia de custódia no processo penal, pela perspectiva da acusação, com Flávio Milhomem: 10 aulas, 12 meses de acesso.",
     url: `${siteConfig.url}${CURSO_PRINCIPAL_PATH}`,
     inLanguage: "pt-BR",
     provider: {
@@ -115,40 +116,19 @@ export function edicaoLancamentoCourseLd({
     author: { "@id": PROFESSOR_ID },
     offers: {
       "@type": "Offer",
-      category: "Turma fundadora",
       price: ((priceCents ?? 29700) / 100).toFixed(2),
       priceCurrency: "BRL",
-      availability: "https://schema.org/PreOrder",
+      availability: VENDAS_ABERTAS
+        ? "https://schema.org/InStock"
+        : "https://schema.org/PreOrder",
       url: `${siteConfig.url}${CURSO_PRINCIPAL_PATH}`,
     },
+    // 03/12/2026: curso gravado, sem turma datada (antes: 01/09 a 23/11).
     hasCourseInstance: [
       {
         "@type": "CourseInstance",
-        // 06/08/2026 — três correções neste bloco, todas do mesmo tipo: dado
-        // estruturado contradizendo a página visível.
-        //
-        // 1. `courseMode` era "blended", com `location` em Brasília chamada de
-        //    "marco presencial opcional". O evento de 11/08 é a abertura da
-        //    Escola, não parte do curso, e acontece antes de o site entrar no
-        //    ar. O cohort é inteiramente online — inclusive os quatro encontros
-        //    ao vivo. Com "online", o `location` deixa de ser exigido pelo
-        //    Google e sai junto.
-        //
-        // 2. `courseWorkload: "PT70H"` — 70 horas. É a MESMA carga inflada que
-        //    a página do curso corrigiu em 04/08 ("60–80 horas" → "10 aulas ·
-        //    2h47", medido nos arquivos de vídeo) e que o FAQ corrigiu hoje
-        //    ("cinco a sete horas por semana" = 60 a 84 horas). Terceiro lugar,
-        //    mesma mentira, agora em dado que o Google lê e pode exibir.
-        //    Removido em vez de estimado: ninguém mediu o tempo total de
-        //    dedicação, e a regra desta base é que só entra número medido.
-        //    Volta quando existir um plano de estudos escrito com a conta.
-        //
-        // 3. `endDate` não existia. Com 12 semanas a partir de 1º/09, a turma
-        //    encerra em 23/11/2026 — a mesma data agora publicada no cronograma.
         courseMode: "online",
-        name: "Edição Lançamento — turma fundadora",
-        startDate: "2026-09-01",
-        endDate: "2026-11-23",
+        courseWorkload: "PT2H47M",
         inLanguage: "pt-BR",
         instructor: { "@id": PROFESSOR_ID },
       },

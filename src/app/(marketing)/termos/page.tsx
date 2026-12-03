@@ -21,7 +21,7 @@ export default function TermosPage() {
     <LegalPage
       eyebrow="Contrato de uso"
       title="Termos de Uso"
-      lastUpdated="08 de maio de 2026"
+      lastUpdated="03 de dezembro de 2026"
       draftNotice="Documento em revisão pela assessoria jurídica. A redação final pode ajustar termos sem alterar a estrutura abaixo."
       sections={[
         {
@@ -56,11 +56,10 @@ export default function TermosPage() {
           title: "Acesso ao conteúdo",
           body: (
             <p>
-              O acesso ao conteúdo (aulas, materiais, fórum, certificado) é
-              concedido durante o período da edição contratada. Aulas gravadas
-              ficam disponíveis pelo prazo informado na página de cada produto.
-              Encontros ao vivo são parte indissociável do programa cohort —
-              ausências eventuais não geram reembolso isolado.
+              O acesso ao conteúdo (aulas, materiais e certificado) é feito pela
+              área de alunos da Eduzz e vale pelo prazo informado na página de
+              cada curso — no curso Prova Digital no Processo Penal, 12 meses a
+              partir da compra.
             </p>
           ),
         },
@@ -70,18 +69,9 @@ export default function TermosPage() {
           title: "Pagamentos e assinaturas",
           body: (
             <p>
-              Os pagamentos são processados pela Pagar.me e podem ser feitos em
-              cartão de crédito, PIX ou boleto. Assinaturas mensais são
-              renovadas automaticamente até cancelamento; o aluno pode cancelar
-              a qualquer momento na página{" "}
-              <Link
-                href="/aluno/minha-conta"
-                className="text-amber underline-offset-2 hover:underline"
-              >
-                Minha Conta
-              </Link>
-              . Falhas de pagamento geram retentativas em 3 ciclos com 3 dias de
-              intervalo antes da suspensão.
+              Os pagamentos são processados pela Eduzz e podem ser feitos em
+              cartão de crédito, PIX ou boleto. A nota e o comprovante da compra
+              são enviados pela Eduzz para o e-mail informado na compra.
             </p>
           ),
         },
@@ -91,9 +81,8 @@ export default function TermosPage() {
           title: "Cancelamento e reembolso",
           body: (
             <p>
-              Reembolso integral é garantido em até 15 dias da matrícula (CDC,
-              art. 49 e prática institucional). Após esse prazo, regras
-              específicas se aplicam — leia a{" "}
+              Reembolso integral é garantido em até 7 dias da compra (CDC, art.
+              49). Para saber como pedir, leia a{" "}
               <Link
                 href="/reembolso"
                 className="text-amber underline-offset-2 hover:underline"

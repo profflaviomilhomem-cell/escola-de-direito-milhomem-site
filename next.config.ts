@@ -70,9 +70,17 @@ const nextConfig: NextConfig = {
         // publicá-la sem "brasilia" descartava justamente o sinal que ela
         // existia para carregar. O endereço antigo esteve no ar, então segue
         // redirecionando.
+        // 03/12/2026: o evento não aconteceu e não tem nova data. Os dois
+        // endereços levam para o curso (temporário, para poder voltar se o
+        // evento for remarcado).
         source: "/eventos/dia-do-advogado-2026",
-        destination: "/eventos/dia-do-advogado-2026-brasilia",
-        permanent: true,
+        destination: "/cursos/prova-digital-no-processo-penal",
+        permanent: false,
+      },
+      {
+        source: "/eventos/dia-do-advogado-2026-brasilia",
+        destination: "/cursos/prova-digital-no-processo-penal",
+        permanent: false,
       },
     ];
   },

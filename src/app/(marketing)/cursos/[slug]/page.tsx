@@ -35,9 +35,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Curso despublicado no painel (com banco ok) cai no fluxo genérico.
     if (product || dbDown) {
       return {
-        title: "Prova Digital no Processo Penal — Edição Lançamento",
+        title: "Prova Digital no Processo Penal — curso gravado",
         description:
-          "Curso de prova digital e cadeia de custódia pela perspectiva da acusação. Cohort inaugural de 12 semanas com Flávio Milhomem — turma fundadora, trilha certificada e acesso ao professor no fórum.",
+          "Curso gravado de prova digital e cadeia de custódia pela perspectiva da acusação, com Flávio Milhomem: 10 aulas, 12 meses de acesso e certificado de conclusão.",
         alternates: { canonical: CURSO_PRINCIPAL_PATH },
       };
     }

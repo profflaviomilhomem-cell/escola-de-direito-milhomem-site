@@ -93,7 +93,7 @@ export default async function OGImage() {
           color: "rgba(224, 224, 224,0.6)",
         }}
       >
-        <span>Edição Lançamento · 2026</span>
+        <span>Prova Digital no Processo Penal</span>
         <span style={{ color: mostarda }}>professorflaviomilhomem.com.br</span>
       </div>
     </div>,

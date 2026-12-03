@@ -85,8 +85,7 @@ export default function EventoDiaAdvogadoPage() {
         >
           Conheça o curso Prova Digital no Processo Penal
         </Link>{" "}
-        — a Edição Lançamento começa em 1º de setembro de 2026, e a abertura das
-        inscrições é anunciada primeiro para quem está na lista.
+        — curso gravado, com 10 aulas e 12 meses de acesso.
       </p>
     </article>
   );

@@ -29,11 +29,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/livros`, changeFrequency: "yearly", priority: 0.7 },
     { url: `${base}/contato`, changeFrequency: "yearly", priority: 0.5 },
     {
-      url: `${base}/eventos/dia-do-advogado-2026-brasilia`,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
       url: `${base}/calculadora-de-pena`,
       changeFrequency: "monthly",
       priority: 0.8,

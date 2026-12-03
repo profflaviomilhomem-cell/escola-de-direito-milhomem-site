@@ -5,6 +5,7 @@ import Image from "next/image";
 import { InstitutionalNotice } from "@/components/marketing/institutional-notice";
 import { siteConfig } from "@/config/site";
 import { copy } from "@/config/copy";
+import { destinoCompra } from "@/config/vendas";
 import { Dossie3D } from "@/components/marketing/animation/dossie-3d";
 import { BlogSection } from "@/components/marketing/blog-section";
 import { TestimonialsSection } from "@/components/marketing/testimonials-section";
@@ -295,7 +296,7 @@ export default async function HomePage() {
             </div>
             <p className="text-paper-600 mb-10 text-base">{cohort.note}</p>
             <Link
-              href="/newsletter"
+              href={destinoCompra("home-oferta")}
               className="bg-amber text-carbon hover:bg-amber-soft inline-flex items-center gap-2 px-16 py-5 font-mono text-[11px] tracking-[0.2em] uppercase transition-colors"
             >
               {cohort.cta}

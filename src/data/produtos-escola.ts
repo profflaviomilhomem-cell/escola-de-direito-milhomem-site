@@ -26,13 +26,13 @@ export const produtosEscola: readonly ProdutoEscola[] = [
     slug: CURSO_PRINCIPAL_SLUG,
     titulo: "Prova Digital no Processo Penal",
     subtitulo:
-      "Para quem atua no processo penal — cohort de 12 semanas com acesso ao professor, na Edição Lançamento",
+      "Para quem atua no processo penal — curso gravado, 10 aulas e 12 meses de acesso",
     tipo: "cohort",
     destaque: true,
     // Medido nos arquivos de vídeo em 04/08/2026: 2h47min37s nas 10 aulas. O valor
     // anterior ("60–80 h") não correspondia a nada verificável.
     cargaHoraria: "10 aulas · 2h47",
-    ticketLabel: "R$ 297,00 (turma fundadora)",
+    ticketLabel: "R$ 297,00",
     href: CURSO_PRINCIPAL_PATH,
   },
   /*
