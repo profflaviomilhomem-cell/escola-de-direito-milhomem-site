@@ -149,10 +149,9 @@ export default async function HomePage() {
             data-reveal
             className="text-paper-600 mb-12 max-w-2xl text-sm leading-relaxed"
           >
-            {programa.courseName} — ementa importada do acervo gravado do
-            professor.
+            {programa.courseName} — os três módulos do curso gravado.
           </p>
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="grid gap-8 md:grid-cols-3">
             {provaDigitalModuloCards.map((m) => (
               <article
                 key={m.id}

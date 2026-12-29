@@ -1,6 +1,5 @@
 import { Prisma, type RefundStatus } from "@prisma/client";
 
-import { getContentConsumedPct } from "@/lib/lessons/progress";
 import { refundableAmountCents } from "@/lib/pagarme/refund";
 import { prisma } from "@/lib/prisma";
 
@@ -33,8 +32,8 @@ export type CreateRefundResult =
 /**
  * Solicitação de reembolso pelo aluno (livro-guia 4.7). Valida posse do
  * pedido e status PAID, recusa duplicata em aberto, calcula o valor elegível
- * pela Política de Reembolso (/reembolso) — dias desde a compra + % de
- * conteúdo consumido — e registra a solicitação como REQUESTED.
+ * pela Política de Reembolso (/reembolso) — dias desde a
+ * compra — e registra a solicitação como REQUESTED.
  *
  * O valor elegível é registrado em `amountCents` (pode ser 0 quando a política
  * não prevê reembolso automático); a decisão final é do admin.
@@ -87,15 +86,10 @@ export async function createRefundRequest(
   const daysSincePurchase = Math.floor(
     (now.getTime() - order.createdAt.getTime()) / DAY,
   );
-  const contentConsumedPct = await getContentConsumedPct(
-    userId,
-    order.product.slug,
-  );
 
   const eligibleAmountCents = refundableAmountCents({
     amountCents: order.amountCents,
     daysSincePurchase,
-    contentConsumedPct,
   });
 
   // O findFirst acima não é atômico. O índice único parcial (1 solicitação

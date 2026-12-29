@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
 export const metadata: Metadata = {
   title: "Política de Reembolso",
   description:
-    "Política de Reembolso da Escola Flávio Milhomem — 7 dias de garantia, pedido pela Eduzz.",
+    "Política de Reembolso da Escola Flávio Milhomem — 7 dias de garantia, pedido pela área do aluno.",
   alternates: { canonical: "/reembolso" },
 };
 
@@ -19,7 +19,7 @@ export default function ReembolsoPage() {
     <LegalPage
       eyebrow="Política institucional"
       title="Política de Reembolso"
-      lastUpdated="03 de dezembro de 2026"
+      lastUpdated="29 de dezembro de 2026"
       draftNotice="Documento em revisão pela assessoria jurídica. A redação final pode ajustar termos sem alterar as garantias abaixo."
       sections={[
         {
@@ -60,9 +60,8 @@ export default function ReembolsoPage() {
           body: (
             <>
               <p>
-                A compra é feita e processada pela Eduzz. O jeito mais rápido é
-                pedir o reembolso pela própria Eduzz, na sua área de compras,
-                com o e-mail usado na compra.
+                O jeito mais rápido é entrar na área do aluno, abrir “Minha
+                conta” e clicar em solicitar reembolso no pedido do curso.
               </p>
               <p className="mt-4">
                 Se preferir, escreva para{" "}
@@ -84,8 +83,8 @@ export default function ReembolsoPage() {
           title: "Prazo de devolução",
           body: (
             <p>
-              A devolução é feita pela Eduzz, pelo mesmo meio do pagamento
-              (cartão, PIX ou boleto), nos prazos da Eduzz e da operadora do
+              A devolução é processada pela Stone, pelo mesmo meio do pagamento
+              (cartão, PIX ou boleto), nos prazos da Stone e da operadora do
               cartão. No cartão, o estorno pode aparecer em até duas faturas.
             </p>
           ),

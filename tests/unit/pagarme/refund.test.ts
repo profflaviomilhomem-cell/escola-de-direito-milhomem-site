@@ -4,52 +4,20 @@ import {
 } from "@/lib/pagarme/refund";
 
 describe("pagarme/refund · refundableAmountCents", () => {
-  const base = { amountCents: 29700, contentConsumedPct: 0 };
-
-  it("até 15 dias: integral incondicional", () => {
-    expect(refundableAmountCents({ ...base, daysSincePurchase: 0 })).toBe(
-      29700,
-    );
-    expect(refundableAmountCents({ ...base, daysSincePurchase: 15 })).toBe(
-      29700,
-    );
-  });
-
-  it("16–90 dias: proporcional ao conteúdo consumido", () => {
+  it.each([
+    [0, 29700],
+    [7, 29700],
+    [8, 0],
+    [91, 0],
+  ])("com %i dias devolve %i centavos", (daysSincePurchase, esperado) => {
     expect(
-      refundableAmountCents({
-        amountCents: 1000,
-        daysSincePurchase: 30,
-        contentConsumedPct: 10,
-      }),
-    ).toBe(700); // <30% → 70%
-    expect(
-      refundableAmountCents({
-        amountCents: 1000,
-        daysSincePurchase: 30,
-        contentConsumedPct: 45,
-      }),
-    ).toBe(400); // 30–60% → 40%
-    expect(
-      refundableAmountCents({
-        amountCents: 1000,
-        daysSincePurchase: 30,
-        contentConsumedPct: 80,
-      }),
-    ).toBe(0); // >60% → 0%
-  });
-
-  it("após 90 dias: zero (fora do automático)", () => {
-    expect(refundableAmountCents({ ...base, daysSincePurchase: 91 })).toBe(0);
+      refundableAmountCents({ amountCents: 29700, daysSincePurchase }),
+    ).toBe(esperado);
   });
 
   it("pedido sem valor: zero", () => {
     expect(
-      refundableAmountCents({
-        amountCents: 0,
-        daysSincePurchase: 0,
-        contentConsumedPct: 0,
-      }),
+      refundableAmountCents({ amountCents: 0, daysSincePurchase: 0 }),
     ).toBe(0);
   });
 });

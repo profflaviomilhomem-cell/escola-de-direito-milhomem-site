@@ -2,6 +2,8 @@
  * Catálogo de ofertas — alinhado ao Livro-Guia (Cap. 5.8, 6.5).
  */
 
+import { OFERTA } from "@/config/vendas";
+
 export type ProdutoEscola = {
   slug: string;
   titulo: string;
@@ -25,14 +27,13 @@ export const produtosEscola: readonly ProdutoEscola[] = [
   {
     slug: CURSO_PRINCIPAL_SLUG,
     titulo: "Prova Digital no Processo Penal",
-    subtitulo:
-      "Para quem atua no processo penal — curso gravado, 10 aulas e 12 meses de acesso",
+    subtitulo: `Para quem atua no processo penal — curso gravado, ${OFERTA.aulas} aulas e ${OFERTA.acessoMeses} meses de acesso`,
     tipo: "cohort",
     destaque: true,
     // Medido nos arquivos de vídeo em 04/08/2026: 2h47min37s nas 10 aulas. O valor
     // anterior ("60–80 h") não correspondia a nada verificável.
-    cargaHoraria: "10 aulas · 2h47",
-    ticketLabel: "R$ 297,90",
+    cargaHoraria: `${OFERTA.aulas} aulas · ${OFERTA.cargaHoraria}`,
+    ticketLabel: "R$ 297,00",
     href: CURSO_PRINCIPAL_PATH,
   },
   /*

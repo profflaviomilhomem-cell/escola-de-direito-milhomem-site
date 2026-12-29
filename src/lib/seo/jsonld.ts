@@ -9,7 +9,7 @@
  */
 import { copy } from "@/config/copy";
 import { siteConfig } from "@/config/site";
-import { VENDAS_ABERTAS } from "@/config/vendas";
+import { OFERTA, VENDAS_ABERTAS } from "@/config/vendas";
 import { obrasMilhomemCatalogo } from "@/data/obras-milhomem";
 import { CURSO_PRINCIPAL_PATH } from "@/data/produtos-escola";
 
@@ -103,8 +103,7 @@ export function edicaoLancamentoCourseLd({
     "@context": "https://schema.org",
     "@type": "Course",
     name: "Prova Digital no Processo Penal — pela perspectiva da acusação",
-    description:
-      "Curso gravado de prova digital e cadeia de custódia no processo penal, pela perspectiva da acusação, com Flávio Milhomem: 10 aulas, 12 meses de acesso.",
+    description: `Curso gravado de prova digital e cadeia de custódia no processo penal, pela perspectiva da acusação, com Flávio Milhomem: ${OFERTA.aulas} aulas, ${OFERTA.acessoMeses} meses de acesso.`,
     url: `${siteConfig.url}${CURSO_PRINCIPAL_PATH}`,
     inLanguage: "pt-BR",
     provider: {
@@ -116,7 +115,7 @@ export function edicaoLancamentoCourseLd({
     author: { "@id": PROFESSOR_ID },
     offers: {
       "@type": "Offer",
-      price: ((priceCents ?? 29790) / 100).toFixed(2),
+      price: ((priceCents ?? OFERTA.precoCents) / 100).toFixed(2),
       priceCurrency: "BRL",
       availability: VENDAS_ABERTAS
         ? "https://schema.org/InStock"
@@ -128,7 +127,7 @@ export function edicaoLancamentoCourseLd({
       {
         "@type": "CourseInstance",
         courseMode: "online",
-        courseWorkload: "PT2H47M",
+        courseWorkload: OFERTA.cargaHorariaIso,
         inLanguage: "pt-BR",
         instructor: { "@id": PROFESSOR_ID },
       },

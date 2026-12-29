@@ -32,9 +32,8 @@ export default async function MeusCursosPage() {
         Cursos em andamento.
       </h1>
       <p className="text-paper-700 mt-4 max-w-2xl text-base leading-relaxed md:text-lg">
-        Cohorts e cursos gravados que você está cursando. Aulas com vídeo,
-        slides e fórum ficam disponíveis aqui — o acesso é vitalício após a
-        matrícula.
+        Cursos gravados que você está cursando. Aulas com vídeo, slides e fórum
+        ficam disponíveis aqui — o acesso é vitalício após a matrícula.
       </p>
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">

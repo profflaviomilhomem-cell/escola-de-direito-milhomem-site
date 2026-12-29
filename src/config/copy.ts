@@ -11,7 +11,7 @@
  * DNA: `docs/adr/livro-guia-flavio.md` (Caps. 1, 1.5, 1.8, 9).
  *
  * 03/12/2026: a oferta deixou de ser cohort datado (1º/09, 12 semanas, encontros
- * ao vivo, 50 vagas) e virou CURSO GRAVADO vendido e entregue pela Eduzz, com
+ * ao vivo, 50 vagas) e virou CURSO GRAVADO (29/12: vendido pela Stone e assistido aqui), com
  * 1 ano de acesso e garantia de 7 dias. Ver `src/config/vendas.ts` — os textos
  * que mudam quando a venda abre leem `VENDAS_ABERTAS` de lá.
  * Papel do professor nas peças: "coordenação pedagógica e aulas" (palavras do
@@ -22,6 +22,8 @@ import { OFERTA, VENDAS_ABERTAS } from "./vendas";
 
 const ACESSO = `${OFERTA.acessoMeses} meses`;
 const GARANTIA = `${OFERTA.garantiaDias} dias`;
+const AULAS = `${OFERTA.aulas} aulas`;
+const DURACAO = OFERTA.cargaHoraria;
 
 export const copy = {
   legal: {
@@ -75,8 +77,8 @@ export const copy = {
 
   home: {
     hero: {
-      // 03/12/2026: curso gravado. Só diz "acesso imediato" quando o link da
-      // Eduzz existe — antes disso, prometer compra é porta fechada.
+      // 03/12/2026: curso gravado. Só diz "acesso imediato" quando a venda
+      // está aberta — antes disso, prometer compra é porta fechada.
       eyebrow: VENDAS_ABERTAS
         ? "Curso gravado · acesso imediato"
         : "Curso gravado · inscrições em breve",
@@ -144,11 +146,11 @@ export const copy = {
       title: "Prova Digital no",
       titleEmphasis: "Processo Penal",
       priceDisplay: "297",
-      priceSuffix: ",90",
-      note: `10 aulas gravadas, ${ACESSO} de acesso e garantia de ${GARANTIA}.`,
+      priceSuffix: ",00",
+      note: `${AULAS} gravadas, ${ACESSO} de acesso e garantia de ${GARANTIA}.`,
       cta: VENDAS_ABERTAS ? "Comprar agora" : "Entrar na lista de espera",
       chips: [
-        "10 aulas · 2h47",
+        `${AULAS} · ${DURACAO}`,
         `${ACESSO} de acesso`,
         "Certificado de conclusão",
       ] as const,
@@ -182,7 +184,7 @@ export const copy = {
     eyebrow: "Curso gravado · Escola Flávio Milhomem",
     title: "Prova Digital no",
     titleEmphasis: "Processo Penal",
-    lead: "Prova digital e cadeia de custódia pela perspectiva da acusação, em 10 aulas gravadas para assistir no seu ritmo. Coordenação pedagógica e aulas de Flávio Milhomem — professor, autor e docente com 30 anos em sala. Sobre formação, obras e trajetória profissional, veja a",
+    lead: `Prova digital e cadeia de custódia pela perspectiva da acusação, em ${AULAS} gravadas para assistir no seu ritmo. Coordenação pedagógica e aulas de Flávio Milhomem — professor, autor e docente com 30 anos em sala. Sobre formação, obras e trajetória profissional, veja a`,
     leadLinkLabel: "página Sobre",
     ctaInvestimento: "Ver investimento",
     ctaLista: VENDAS_ABERTAS ? "Comprar agora" : "Entrar na lista de espera",
@@ -200,8 +202,8 @@ export const copy = {
     // 10 aulas e 2h47 foram medidos com ffprobe em 04/08; acesso e garantia
     // são a oferta decidida em 03/12/2026 (`vendas.ts`).
     numeros: [
-      { valor: "10", label: "aulas gravadas" },
-      { valor: "2h47", label: "de conteúdo" },
+      { valor: String(OFERTA.aulas), label: "aulas gravadas" },
+      { valor: DURACAO, label: "de conteúdo" },
       { valor: String(OFERTA.acessoMeses), label: "meses de acesso" },
       { valor: String(OFERTA.garantiaDias), label: "dias de garantia" },
     ] as const,
@@ -229,7 +231,7 @@ export const copy = {
       },
       {
         title: "Conteúdo gravado",
-        body: "10 aulas em 2 módulos (cadeia de custódia e prova digital no processo), com vídeo editado e slides — a mesma ementa publicada na vitrine do curso.",
+        body: `${AULAS} em 3 módulos — fundamentos, técnica e jurisprudência do STJ —, com vídeo editado e slides.`,
       },
     ] as const,
     paraQuemTitle: "Para quem é",
@@ -258,11 +260,11 @@ export const copy = {
       "Procura promessa de aprovação em concurso",
       "Quer preparação para prova objetiva, não método de trabalho",
     ] as const,
-    ementaTitle: "Ementa do curso (10 aulas)",
+    ementaTitle: `Ementa do curso (${AULAS})`,
     cronogramaTitle: "O que você recebe",
     cronogramaItems: [
       // 03/12/2026: sem datas de turma — o curso é gravado e o acesso é
-      // imediato depois da compra (Eduzz).
+      // imediato depois da compra.
       VENDAS_ABERTAS
         ? "Inscrições abertas — acesso imediato após a confirmação do pagamento"
         : "Inscrições: abertura em breve — anunciada primeiro para quem está na lista",
@@ -274,28 +276,28 @@ export const copy = {
       // evitar. Se o professor quiser declarar carga de estudo maior (somando
       // slides, materiais e questões), o número precisa vir de um plano de estudos
       // escrito, e esta linha muda junto com a do certificado.
-      "Conteúdo gravado: 10 aulas · 2h47",
+      `Conteúdo gravado: ${AULAS} · ${DURACAO}`,
     ] as const,
     comoFuncionaTitle: "Como funciona",
     // Cada linha aqui é oferta veiculada (art. 30 do CDC vincula o fornecedor).
-    // 03/12/2026: oferta nova (curso gravado na Eduzz). Saíram as linhas de
+    // 03/12/2026: oferta nova (curso gravado). Saíram as linhas de
     // liberação semanal, fórum com prazo de resposta e encontros ao vivo —
-    // nada disso existe na entrega pela Eduzz, e oferta veiculada vincula.
+    // nada disso faz parte da entrega, e oferta veiculada vincula.
     comoFuncionaItems: [
-      `Compra pela ${OFERTA.plataforma}: PIX, boleto ou cartão`,
-      `Acesso pela área de alunos da ${OFERTA.plataforma}, com login e senha enviados por e-mail`,
-      "Todas as 10 aulas disponíveis desde o primeiro dia",
+      `Compra aqui no site, com pagamento processado pela ${OFERTA.plataforma}: PIX, boleto ou cartão`,
+      "Acesso pela área do aluno deste site, com o e-mail e a senha que você cria na compra",
+      `Todas as ${AULAS} disponíveis desde o primeiro dia`,
       `Acesso por ${ACESSO} a partir da compra`,
     ] as const,
     investimentoTitle: "Investimento",
-    investimentoPriceMain: "R$ 297,90",
+    investimentoPriceMain: "R$ 297,00",
     investimentoPriceInstallments: "",
     investimentoPriceLead: "",
-    investimentoCheckoutNote: `Pagamento único pela ${OFERTA.plataforma}: PIX, boleto ou cartão.`,
-    investimentoSelo: `${ACESSO} de acesso · 10 aulas`,
+    investimentoCheckoutNote: `PIX, boleto ou cartão. Pagamento processado pela ${OFERTA.plataforma}.`,
+    investimentoSelo: `${ACESSO} de acesso · ${AULAS}`,
     investimentoGarantia: `Garantia de ${GARANTIA}, conforme a política publicada em /reembolso.`,
     // 03/12/2026: o destino do botão vem de `destinoCompra()` (vendas.ts) —
-    // Eduzz quando o link existe, lista de espera antes disso.
+    // checkout quando a venda está aberta, lista de espera antes disso.
     investimentoCta: VENDAS_ABERTAS
       ? "Comprar agora"
       : "Entrar na lista de espera",
@@ -315,7 +317,7 @@ export const copy = {
         // não vende.
         // 03/12/2026: curso gravado, sem data de turma.
         a: VENDAS_ABERTAS
-          ? "Assim que o pagamento é confirmado. Com PIX ou cartão, o acesso chega no seu e-mail em poucos minutos; com boleto, depois da compensação (até 3 dias úteis)."
+          ? "Assim que o pagamento é confirmado. Com PIX ou cartão, o curso é liberado na área do aluno em poucos minutos; com boleto, depois da compensação (até 3 dias úteis)."
           : "As inscrições abrem em breve. Quem está na lista é avisado primeiro, por e-mail.",
       },
       {
@@ -327,11 +329,11 @@ export const copy = {
         // pela porta dos fundos, expresso por semana em vez de no total.
         // Regra desta página: só entra número que alguém mediu. Tempo de estudo do
         // aluno não foi medido e por isso não é anunciado como se tivesse sido.
-        a: `O conteúdo gravado soma 2h47, em 10 aulas. Você assiste no seu ritmo, durante os ${ACESSO} de acesso. O tempo total de dedicação depende de quanto você aprofundar nos materiais e nas leituras indicadas.`,
+        a: `O conteúdo gravado soma ${DURACAO}, em ${AULAS}. Você assiste no seu ritmo, durante os ${ACESSO} de acesso. O tempo total de dedicação depende de quanto você aprofundar nos materiais e nas leituras indicadas.`,
       },
       {
         q: "Como funciona o reembolso?",
-        a: `Você tem ${GARANTIA} após a compra para pedir o reembolso integral, nos termos do Código de Defesa do Consumidor. O pedido é feito pela ${OFERTA.plataforma}.`,
+        a: `Você tem ${GARANTIA} após a compra para pedir o reembolso integral, nos termos do Código de Defesa do Consumidor. O pedido é feito em “Minha conta”, na área do aluno.`,
       },
       {
         q: "Há certificado?",
@@ -339,7 +341,7 @@ export const copy = {
         // e participação previstos no regulamento da turma" — regulamento que NÃO
         // existe. O critério real está em `lib/certificates.ts`: 100% das aulas
         // concluídas. Descrever o critério que o código aplica, e só ele.
-        a: "Sim — certificado de conclusão, emitido ao concluir as 10 aulas.",
+        a: `Sim — certificado de conclusão, emitido ao concluir as ${AULAS}.`,
       },
       {
         q: "O programa substitui preparatório de concurso?",
@@ -358,9 +360,9 @@ export const copy = {
     // decisões anotadas — não existem (inventário de promessas de 24/08).
     // Ficam só os slides, que existem para as 10 aulas.
     materiaisInclusos: [
-      "10 aulas gravadas e editadas (2h47)",
+      `${AULAS} gravadas e editadas (${DURACAO})`,
       "Slides de cada aula",
-      "Certificado de conclusão ao concluir as 10 aulas",
+      `Certificado de conclusão ao concluir as ${AULAS}`,
     ] as const,
     // Bloco 3 — Sobre o professor (mini-bio, compliance-safe)
     sobreTitle: "Quem dá as aulas",
@@ -377,7 +379,7 @@ export const copy = {
     faqExtra: [
       {
         q: "Posso assistir no celular?",
-        a: `Sim. As aulas funcionam no navegador do celular e no aplicativo da ${OFERTA.plataforma}.`,
+        a: "Sim. As aulas funcionam no navegador do celular, sem instalar nada.",
       },
       {
         q: "Há encontro presencial obrigatório?",
@@ -392,7 +394,7 @@ export const copy = {
       },
       {
         q: "Qual é o investimento?",
-        a: `{preco} em pagamento único pela ${OFERTA.plataforma} (PIX, boleto ou cartão), com garantia de ${GARANTIA}, conforme a política publicada em /reembolso.`,
+        a: `{preco}, com PIX, boleto ou cartão, e garantia de ${GARANTIA}, conforme a política publicada em /reembolso.`,
       },
       {
         q: "Por quanto tempo terei acesso ao conteúdo?",
@@ -450,7 +452,7 @@ export const copy = {
       },
       {
         q: "Quais cursos a Escola oferece?",
-        a: "O curso principal é Prova Digital no Processo Penal — 10 aulas gravadas sobre cadeia de custódia e prova digital. O catálogo completo, com ementas, está na página de cursos.",
+        a: `O curso principal é Prova Digital no Processo Penal — ${AULAS} gravadas sobre cadeia de custódia e prova digital. O catálogo completo, com ementas, está na página de cursos.`,
       },
       {
         q: "Os cursos emitem certificado?",
@@ -508,7 +510,7 @@ export const copy = {
     agenda: [
       "Painel: Direito Penal contemporâneo",
       "Aula inaugural — perspectiva da acusação",
-      "Apresentação da Edição Lançamento, o cohort inaugural da Escola",
+      "Apresentação do curso Prova Digital no Processo Penal",
     ] as const,
     rsvpTitle: "Quer ser avisado da nova data?",
     rsvpLead:

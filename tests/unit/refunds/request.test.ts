@@ -94,16 +94,16 @@ describe("createRefundRequest", () => {
     );
   });
 
-  it("16–90 dias: proporcional ao conteúdo consumido", async () => {
+  it("depois dos 7 dias de garantia: registra com valor zero", async () => {
     orderFindFirst.mockResolvedValue(
       order({ amountCents: 1000, createdAt: daysAgo(30) }),
     );
-    consumedPct.mockResolvedValue(45); // 30–60% → 40%
+    consumedPct.mockResolvedValue(45);
     const res = await createRefundRequest({
       userId: "u1",
       orderId: "o1",
       now: NOW,
     });
-    expect(res).toMatchObject({ ok: true, eligibleAmountCents: 400 });
+    expect(res).toMatchObject({ ok: true, eligibleAmountCents: 0 });
   });
 });

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { safeRedirect } from "@/lib/auth/safe-redirect";
 import { LoginForm } from "@/components/auth/login-form";
 
 export const metadata: Metadata = {
@@ -24,10 +25,7 @@ export default async function EntrarPage({
   searchParams: SearchParams;
 }) {
   const params = await searchParams;
-  const redirectTo =
-    params.from && params.from.startsWith("/")
-      ? params.from
-      : "/aluno/dashboard";
+  const redirectTo = safeRedirect(params.from);
   const showUnauthorized = params.unauthorized === "1";
 
   return (
@@ -58,7 +56,7 @@ export default async function EntrarPage({
       <p className="text-paper-700 mt-8 text-center text-sm">
         Ainda não tem conta?{" "}
         <Link
-          href="/cadastro"
+          href={`/cadastro?from=${encodeURIComponent(redirectTo)}`}
           className="text-paper hover:text-amber font-mono text-[11px] tracking-[0.2em] uppercase transition-colors"
         >
           Criar conta →

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { RegisterForm } from "@/components/auth/register-form";
+import { safeRedirect } from "@/lib/auth/safe-redirect";
 
 export const metadata: Metadata = {
   title: "Criar conta",
@@ -15,7 +16,14 @@ export const metadata: Metadata = {
  * Tela de cadastro standalone — mesma anatomia de `/entrar`. Caixa
  * central translúcida sobre o backdrop atmosférico do `(auth)`.
  */
-export default function CadastroPage() {
+export default async function CadastroPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ from?: string }>;
+}) {
+  const redirectTo = safeRedirect((await searchParams).from);
+  const comprando = redirectTo.startsWith("/checkout/");
+
   return (
     <div className="w-full max-w-[450px]">
       <div className="bg-carbon/85 border-paper-100 border p-8 shadow-2xl backdrop-blur-md md:p-12">
@@ -27,18 +35,19 @@ export default function CadastroPage() {
             Sua conta na <em className="text-amber italic">Escola</em>.
           </h1>
           <p className="text-paper-700 mt-3 text-sm leading-relaxed">
-            Acesso ao boletim, à calculadora e — quando o cohort abrir — à área
-            do aluno. Sem spam. Sem revenda de dado.
+            {comprando
+              ? "Crie sua conta para continuar a compra. É com ela que você assiste às aulas."
+              : "Acesso ao boletim, à calculadora e à área do aluno. Sem spam. Sem revenda de dado."}
           </p>
         </header>
 
-        <RegisterForm />
+        <RegisterForm redirectTo={redirectTo} />
       </div>
 
       <p className="text-paper-700 mt-8 text-center text-sm">
         Já tem conta?{" "}
         <Link
-          href="/entrar"
+          href={`/entrar?from=${encodeURIComponent(redirectTo)}`}
           className="text-paper hover:text-amber font-mono text-[11px] tracking-[0.2em] uppercase transition-colors"
         >
           Entrar →

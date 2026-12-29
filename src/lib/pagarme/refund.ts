@@ -1,3 +1,4 @@
+import { OFERTA } from "@/config/vendas";
 import { pagarmeRequest } from "@/lib/pagarme/client";
 import { isPagarmeConfigured } from "@/lib/pagarme/config";
 import type { PagarmeCharge } from "@/lib/pagarme/types";
@@ -38,28 +39,19 @@ export { isPagarmeConfigured };
 
 /**
  * Valor reembolsável segundo a Política de Reembolso (/reembolso):
- *  - até 15 dias: 100% (integral, incondicional);
- *  - 16–90 dias, por % de conteúdo consumido:
- *      <30% → 70% · 30–60% → 40% · >60% → 0%;
- *  - após 90 dias: 0% (caso a caso, fora do automático).
+ *  - até `OFERTA.garantiaDias` (7): 100%, incondicional;
+ *  - depois: 0 (caso a caso, fora do automático).
+ * Até 29/12/2026 a regra aqui era a antiga (15 dias + faixas até 90), que
+ * contradizia a política publicada em 03/12.
  *
  * Puro e determinístico — testável sem rede. Retorna centavos (arredonda).
  */
 export function refundableAmountCents(input: {
   amountCents: number;
   daysSincePurchase: number;
-  contentConsumedPct: number; // 0..100
 }): number {
-  const { amountCents, daysSincePurchase, contentConsumedPct } = input;
+  const { amountCents, daysSincePurchase } = input;
   if (amountCents <= 0) return 0;
 
-  if (daysSincePurchase <= 15) return amountCents; // integral incondicional
-  if (daysSincePurchase > 90) return 0;
-
-  let factor: number;
-  if (contentConsumedPct <= 30) factor = 0.7;
-  else if (contentConsumedPct <= 60) factor = 0.4;
-  else factor = 0;
-
-  return Math.round(amountCents * factor);
+  return daysSincePurchase <= OFERTA.garantiaDias ? amountCents : 0;
 }

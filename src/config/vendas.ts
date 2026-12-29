@@ -1,39 +1,47 @@
 /**
- * Como o curso é vendido (decisão da Diana em 03/12/2026, com a resposta do
- * Flávio de 25/11: "Vamos de Eduzz").
+ * Como o curso é vendido.
  *
- * - A Eduzz cobra (PIX, boleto, cartão) E entrega as aulas na área de membros
- *   dela. O site é a vitrine: o botão de compra leva para o checkout da Eduzz.
- * - O checkout próprio (Pagar.me) continua no código, mas desligado — sem
- *   `PAGARME_SECRET_KEY` ele responde "pagamento indisponível" e nenhum CTA da
- *   vitrine aponta para ele.
+ * 29/12/2026 (decisão da Diana com o Flávio): o pagamento é pela STONE. A API
+ * de venda online da Stone é a do Pagar.me — a mesma que o checkout deste site
+ * já usa. O aluno compra aqui e assiste aqui, na área do aluno. Vence a decisão
+ * de 03/12 (Eduzz), que nunca chegou a vender.
  *
- * Liga/desliga da venda: a variável `NEXT_PUBLIC_EDUZZ_CHECKOUT_URL`.
- * - Sem ela, os botões levam para a lista de espera e os textos dizem
- *   "inscrições em breve".
- * - Com ela (link do checkout do produto na Eduzz), os botões viram
- *   "Comprar agora" e os textos dizem "acesso imediato". Não precisa mexer em
- *   código para abrir a venda — só cadastrar a variável na Vercel e reimplantar.
+ * Liga/desliga da venda: a variável `NEXT_PUBLIC_VENDAS_ABERTAS`.
+ * - Diferente de "true": os botões levam para a lista de espera e os textos
+ *   dizem "inscrições em breve".
+ * - "true": os botões viram "Comprar agora" e levam para o checkout.
+ * Só ligar DEPOIS das chaves `PAGARME_*` na Vercel, das aulas tocando e de uma
+ * compra de teste completa. É variável de build: mudar exige reimplantar.
  */
 
-const url = process.env.NEXT_PUBLIC_EDUZZ_CHECKOUT_URL?.trim();
+export const VENDAS_ABERTAS = process.env.NEXT_PUBLIC_VENDAS_ABERTAS === "true";
 
-export const EDUZZ_CHECKOUT_URL: string | null =
-  url && /^https:\/\//.test(url) ? url : null;
-
-export const VENDAS_ABERTAS = EDUZZ_CHECKOUT_URL !== null;
+export const CHECKOUT_PATH = "/checkout/prova-digital-no-processo-penal";
 
 /** Oferta atual — tudo que a página promete sai daqui. */
 export const OFERTA = {
   acessoMeses: 12,
   garantiaDias: 7,
-  plataforma: "Eduzz",
+  plataforma: "Stone",
+  /**
+   * Aulas anunciadas. O curso terá 15 (títulos já em
+   * `data/curso-prova-digital-publico.ts`), mas só se anuncia o que o aluno
+   * assiste no dia da compra. Ao subir para 15, medir de novo `cargaHoraria`
+   * e `cargaHorariaIso` nos arquivos de vídeo.
+   */
+  aulas: 10,
+  cargaHoraria: "2h47",
+  cargaHorariaIso: "PT2H47M",
+  /** Usado só quando o banco está fora do ar; o preço cobrado vem do banco. */
+  precoCents: 29700,
 } as const;
 
 /**
- * Destino de um botão de compra. `source` identifica o botão na lista de
- * espera (para saber qual chamada converte).
+ * Destino de um botão de compra. `source` identifica o botão (para saber qual
+ * chamada converte).
  */
 export function destinoCompra(source: string): string {
-  return EDUZZ_CHECKOUT_URL ?? `/newsletter?source=${source}`;
+  return VENDAS_ABERTAS
+    ? `${CHECKOUT_PATH}?source=${source}`
+    : `/newsletter?source=${source}`;
 }

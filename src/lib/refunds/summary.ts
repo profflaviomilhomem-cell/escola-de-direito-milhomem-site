@@ -1,6 +1,5 @@
 import type { RefundStatus } from "@prisma/client";
 
-import { getContentConsumedPct } from "@/lib/lessons/progress";
 import { refundableAmountCents } from "@/lib/pagarme/refund";
 import { prisma } from "@/lib/prisma";
 import { OPEN_REFUND_STATUSES } from "@/lib/refunds/request";
@@ -85,13 +84,8 @@ export async function estimateEligibleForOrder(input: {
   const daysSincePurchase = Math.floor(
     (input.now.getTime() - input.createdAt.getTime()) / DAY,
   );
-  const contentConsumedPct = await getContentConsumedPct(
-    input.userId,
-    input.productSlug,
-  );
   return refundableAmountCents({
     amountCents: input.amountCents,
     daysSincePurchase,
-    contentConsumedPct,
   });
 }

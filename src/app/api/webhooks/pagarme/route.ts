@@ -34,6 +34,15 @@ function safeEquals(a: string, b: string) {
   return crypto.timingSafeEqual(ab, bb);
 }
 
+/** Senha de um cabeçalho `Authorization: Basic`, ou `null`. */
+function basicAuthPassword(header: string | null): string | null {
+  const m = /^Basic\s+(\S+)$/i.exec(header ?? "");
+  if (!m) return null;
+  const par = Buffer.from(m[1], "base64").toString("utf8");
+  const i = par.indexOf(":");
+  return i < 0 ? null : par.slice(i + 1);
+}
+
 function getSignature(req: NextRequest) {
   return {
     sig256: req.headers.get("x-hub-signature-256"),
@@ -281,6 +290,14 @@ export async function POST(req: NextRequest) {
     const expected =
       "sha1=" + crypto.createHmac("sha1", secret).update(rawBody).digest("hex");
     verified = safeEquals(header, expected);
+  }
+
+  // 29/12/2026: a documentação da v5 não descreve cabeçalho de assinatura; o
+  // que o painel oferece é usuário e senha no cadastro do webhook. A senha é o
+  // próprio PAGARME_WEBHOOK_SECRET. Sem nenhum dos dois, continua 401.
+  if (!sig256 && !sigSha1) {
+    const senha = basicAuthPassword(req.headers.get("authorization"));
+    verified = senha !== null && safeEquals(senha, secret);
   }
 
   if (!verified) {

@@ -10,7 +10,6 @@ import { copy } from "@/config/copy";
 import { siteConfig } from "@/config/site";
 import { destinoCompra } from "@/config/vendas";
 import { provaDigitalModulosPublicos } from "@/data/curso-prova-digital-publico";
-import type { CohortVagas } from "@/lib/marketing/catalog";
 import type { FaqItem } from "@/lib/marketing/curso-faq";
 import { fmTitleClamp } from "@/lib/ui/fm-title-clamp";
 
@@ -21,32 +20,13 @@ type Props = {
   priceLabel: string;
   /** FAQ com o preço interpolado (mesma lista do JSON-LD FAQPage). */
   faqItems: FaqItem[];
-  /** Vagas reais da turma; `null` quando o banco está indisponível. */
-  vagas?: CohortVagas | null;
 };
 
 /**
  * Landing Edição Lançamento — estrutura dos 14 blocos do Livro-Guia 6.5.
  */
-export function EdicaoLancamentoLanding({
-  priceLabel,
-  faqItems,
-  vagas,
-}: Props) {
+export function EdicaoLancamentoLanding({ priceLabel, faqItems }: Props) {
   const ed = copy.edicaoLancamento;
-  // 13/08/2026 — o contador só entra quando já existe aluno matriculado.
-  // `getCohortVagas()` conta pedidos reais e o banco tem 1 pedido: no dia 17 a
-  // página anunciaria "49 de 50 vagas restantes", que é honesto e é exatamente
-  // a frase "ninguém comprou isto" em destaque. Enquanto não houver matrícula,
-  // a escassez fica por conta do selo ("Turma fundadora · até 50 alunos"), que
-  // é verdadeiro e não exibe placar. Quando as vagas começarem a sair, o
-  // contador volta sozinho e aí ele joga a favor.
-  const vagasLabel =
-    vagas && vagas.restantes > 0 && vagas.preenchidas > 0
-      ? `${vagas.restantes} de ${vagas.total} vagas restantes`
-      : vagas && vagas.restantes === 0
-        ? "Vagas esgotadas — entre na lista de espera"
-        : null;
 
   return (
     <article className="fm-site-page py-page">
@@ -95,7 +75,7 @@ export function EdicaoLancamentoLanding({
 
       {/* Barra de oferta fixa — some enquanto #investimento está na tela. */}
       {/* A barra tem UM destino só, o mesmo do CTA de investimento:
-          `destinoCompra()` — checkout da Eduzz quando o link existe, lista de
+          `destinoCompra()` — checkout quando a venda está aberta, lista de
           espera antes disso (03/12/2026). */}
       <StickyOfertaBar
         priceLabel={priceLabel}
@@ -399,15 +379,6 @@ export function EdicaoLancamentoLanding({
         <p className="text-amber mt-4 font-mono text-[10px] tracking-[0.2em] uppercase">
           {ed.investimentoSelo}
         </p>
-        {vagasLabel ? (
-          <p
-            className="text-paper-700 mt-2 font-mono text-[11px] tracking-[0.12em] uppercase"
-            aria-live="polite"
-          >
-            <span className="bg-amber mr-2 inline-block h-1.5 w-1.5 rounded-full align-middle" />
-            {vagasLabel}
-          </p>
-        ) : null}
         <p className="text-paper-600 mt-4 text-sm">{ed.investimentoGarantia}</p>
         <Link
           href={destinoCompra("edicao-lancamento-investimento")}
@@ -463,11 +434,6 @@ export function EdicaoLancamentoLanding({
       <section className="mt-16 text-center">
         <p className="font-serif text-2xl">{ed.fechamentoTitle}</p>
         <p className="text-paper-600 mt-2 text-sm">{ed.fechamentoNote}</p>
-        {vagasLabel ? (
-          <p className="text-amber mt-3 font-mono text-[11px] tracking-[0.16em] uppercase">
-            {vagasLabel}
-          </p>
-        ) : null}
         <Link
           href={destinoCompra("edicao-lancamento-rodape")}
           className="border-amber text-amber mt-6 inline-block border px-8 py-3 font-mono text-[12px] tracking-[0.16em] uppercase"

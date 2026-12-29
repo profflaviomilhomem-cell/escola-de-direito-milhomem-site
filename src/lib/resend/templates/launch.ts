@@ -1,78 +1,66 @@
 /**
- * Sequência de lançamento — guia 6.13.
- * Acionada MANUALMENTE no open cart do cohort. 7 e-mails em 7 dias (dias 0..6).
- * Narrativa clássica adaptada: abertura, storytelling, prova, FAQ, objeção,
- * escassez real, fechamento. SEM gatilho falso — a escassez é real (turma
- * fundadora com vagas limitadas e prazo de carrinho verdadeiro).
+ * Sequência de lançamento — guia 6.13. Acionada MANUALMENTE na abertura da
+ * venda. 7 e-mails em 7 dias (dias 0..6). Sem gatilho falso.
+ * 29/12/2026: reescrita para o curso gravado (saíram turma, vagas, encontros
+ * ao vivo, data de setembro e garantia de 15 dias — nada disso é oferecido).
  */
+
+import { OFERTA } from "@/config/vendas";
 
 import { composeEmail, emailRoutes } from "./layout";
 import type { SequenceEmailInput, SequenceTemplate } from "./types";
 
-// L1 · dia 0 — Abertura (o carrinho abriu).
+// L1 · dia 0 — Abertura.
 const launch1: SequenceTemplate = (input: SequenceEmailInput) => {
   const r = emailRoutes(input.ctx.baseUrl);
   return composeEmail({
     input,
-    subject: "As inscrições da Edição Lançamento estão abertas",
-    eyebrow: "Edição Lançamento · inscrições abertas",
-    title:
-      'O carrinho da <em style="color:#f1bb41;font-style:italic;">turma fundadora</em> abriu.',
-    titleText: "O carrinho da turma fundadora abriu.",
+    subject: "As inscrições estão abertas: Prova Digital no Processo Penal",
+    eyebrow: "Inscrições abertas",
+    title: 'O curso <em style="color:#f1bb41;font-style:italic;">abriu</em>.',
+    titleText: "O curso abriu.",
     paragraphs: [
-      "Chegou o momento que antecipei nas últimas semanas. As inscrições da Edição Lançamento — Prova Digital no Processo Penal — estão abertas.",
-      "É o cohort inaugural: doze semanas, trilha semanal, fórum por aula com minha resposta e encontros ao vivo. Turma fundadora, com vagas limitadas e condição de preço fundador.",
-      "A janela de inscrição é curta e a data de fechamento é real. Nos próximos dias vou detalhar o programa, responder às dúvidas mais comuns e mostrar o que os primeiros alunos disseram. Se já quiser garantir sua vaga, o link está abaixo.",
+      "As inscrições do curso Prova Digital no Processo Penal estão abertas.",
+      `São ${OFERTA.aulas} aulas gravadas (${OFERTA.cargaHoraria}), com slides e certificado de conclusão. O acesso é liberado depois da confirmação do pagamento e vale por ${OFERTA.acessoMeses} meses.`,
+      "Nos próximos dias eu detalho o programa e respondo às dúvidas mais comuns. Se já quiser começar, o link está abaixo.",
     ],
-    ctas: [{ label: "Ver a Edição Lançamento", href: r.curso }],
+    ctas: [{ label: "Ver o curso", href: r.curso }],
   });
 };
 
-// L2 · dia 1 — Storytelling (por que a Escola existe).
+// L2 · dia 1 — Por que a Escola existe.
 const launch2: SequenceTemplate = (input: SequenceEmailInput) => {
   const r = emailRoutes(input.ctx.baseUrl);
   return composeEmail({
     input,
-    subject: "Por que eu construí esta Escola",
+    subject: "Por que esta Escola existe",
     eyebrow: "A história por trás",
     title:
       'Faltava um curso feito para a <em style="color:#f1bb41;font-style:italic;">prática</em>.',
     titleText: "Faltava um curso feito para a prática.",
     paragraphs: [
       "Em trinta anos de docência e de atuação no sistema de justiça criminal, vi a mesma lacuna se repetir: cursos que ensinam a teoria, mas não mostram como a acusação de fato se constrói — e, por isso, deixam quem defende sem entender o outro lado.",
-      "A Escola nasceu para preencher exatamente esse espaço. Não com promessa vaga nem atalho que não existe, mas com método, leitura de fontes e linguagem de tribunal.",
-      "A Edição Lançamento é a primeira turma a estudar assim, comigo, do começo ao fim. Este e-mail é o convite para fazer parte dela.",
+      "A Escola nasceu para preencher esse espaço. Não com promessa vaga nem atalho que não existe, mas com método, leitura de fontes e linguagem de tribunal.",
+      "Prova Digital no Processo Penal é o primeiro curso feito assim.",
     ],
     ctas: [{ label: "Conhecer o programa", href: r.curso }],
   });
 };
 
-// L3 · dia 2 — Prova (o que os alunos dizem, o que está incluso).
+// L3 · dia 2 — Demonstração. Sem depoimento enquanto não houver aluno real com autorização.
 const launch3: SequenceTemplate = (input: SequenceEmailInput) => {
   const r = emailRoutes(input.ctx.baseUrl);
   return composeEmail({
     input,
-    // REESCRITO EM 24/08/2026. O texto anterior afirmava que "os primeiros
-    // alunos já avaliaram a metodologia" e que os relatos "estão publicados" —
-    // não existe turma, não existe aluno, e a lista de avaliações está vazia
-    // desde que os depoimentos fictícios saíram em 01/08. O mesmo e-mail
-    // prometia "apostila densa em PDF, mapa mental, caderno de questões
-    // comentadas e decisões anotadas": no banco, cada aula tem UM material, os
-    // slides. Duas afirmações falsas em peça assinada por Promotor de Justiça.
-    //
-    // Turma fundadora não tem depoimento por definição — a primeira nunca tem.
-    // O substituto honesto da prova social é DEMONSTRAÇÃO: o que já está no ar
-    // e qualquer um pode conferir antes de pagar. Quando a turma terminar e
-    // houver avaliação real com autorização, este e-mail volta a ser "prova".
     subject: "Não acredite em mim — teste antes de pagar",
-    eyebrow: "Prova · demonstração",
+    eyebrow: "Demonstração",
     title:
       'Não peça para acreditar. <em style="color:#f1bb41;font-style:italic;">Teste.</em>',
     titleText: "Não peça para acreditar. Teste.",
     paragraphs: [
-      "Esta é a primeira turma, então não tenho depoimento de aluno para mostrar — e não vou inventar um. O que eu tenho é melhor: você pode conferir o método antes de pagar.",
-      "O quiz de 20 questões da Escola está aberto a qualquer um: ele mapeia sua base em Direito Penal e Processo Penal e devolve uma trilha de estudo. O blog tem análises de decisões recentes do STJ e do STF. Se o modo de raciocinar ali fizer sentido para você, é exatamente esse o modo do cohort.",
-      "O que a Edição Lançamento inclui: 10 aulas gravadas somando 2h47, com os slides de cada aula para download; fórum por aula com minha resposta em até 72 horas; quatro encontros ao vivo ao longo do cohort; certificado de conclusão ao concluir a trilha; e acesso à plataforma por 12 meses após o encerramento da turma.",
+      "O curso é novo, então não tenho depoimento de aluno para mostrar — e não vou inventar um. O que eu tenho é melhor: você pode conferir o método antes de pagar.",
+      "O quiz de 20 questões da Escola está aberto a qualquer um: ele mapeia sua base em Direito Penal e Processo Penal e devolve uma trilha de estudo. O blog tem análises de decisões recentes do STJ e do STF. Se o modo de raciocinar ali fizer sentido para você, é esse o modo do curso.",
+      `O que está incluído: ${OFERTA.aulas} aulas gravadas (${OFERTA.cargaHoraria}), slides de cada aula, certificado de conclusão e ${OFERTA.acessoMeses} meses de acesso.`,
     ],
     ctas: [
       { label: "Fazer o quiz de 20 questões", href: r.quiz },
@@ -81,88 +69,81 @@ const launch3: SequenceTemplate = (input: SequenceEmailInput) => {
   });
 };
 
-// L4 · dia 3 — FAQ (dúvidas comuns respondidas).
+// L4 · dia 3 — FAQ. Espelha o FAQ de `config/copy.ts`.
 const launch4: SequenceTemplate = (input: SequenceEmailInput) => {
   const r = emailRoutes(input.ctx.baseUrl);
   return composeEmail({
     input,
-    subject: "As dúvidas mais comuns sobre a Edição Lançamento",
+    subject: "As dúvidas mais comuns sobre o curso",
     eyebrow: "Perguntas frequentes",
     title:
       'Respostas diretas às <em style="color:#f1bb41;font-style:italic;">dúvidas</em> que mais chegam.',
     titleText: "Respostas diretas às dúvidas que mais chegam.",
     paragraphs: [
-      // As duas respostas abaixo espelham o FAQ de `config/copy.ts` e foram
-      // corrigidas junto com ele em 06/08/2026: a âncora no "evento de 11 de
-      // agosto" ficaria vencida (o site entra no ar em 17/08) e as "cinco a sete
-      // horas por semana" reintroduziam, por semana, a carga inflada de 60–80h
-      // que a página do curso já tinha corrigido em 04/08.
-      "Quando começa? A previsão é 1º de setembro de 2026. A data final depende da abertura das inscrições e será confirmada por e-mail a quem já tiver garantido a vaga.",
-      "Quanto tempo por semana? O conteúdo gravado soma 2h47, distribuídas em 10 aulas ao longo da turma — cerca de 15 minutos de vídeo por semana. O tempo total de dedicação depende de quanto você aprofundar nos materiais, no fórum e nas leituras indicadas.",
-      "Substitui preparatório de concurso? Não. A Edição aprofunda Direito Penal e Processo Penal pela ótica da acusação; complementa, mas não substitui, um preparatório generalista.",
-      "A lista completa de perguntas está na página do curso. Se a sua não estiver lá, responda este e-mail — eu leio.",
+      "Quando começa? Assim que o pagamento é confirmado. Com PIX ou cartão, em poucos minutos; com boleto, depois da compensação.",
+      `Quanto tempo preciso ter? O conteúdo gravado soma ${OFERTA.cargaHoraria}, em ${OFERTA.aulas} aulas, para assistir no seu ritmo durante ${OFERTA.acessoMeses} meses.`,
+      "Substitui preparatório de concurso? Não. O curso aprofunda a prova digital no processo penal; pode complementar, mas não substitui, um preparatório generalista.",
+      "A lista completa de perguntas está na página do curso. Se a sua não estiver lá, responda este e-mail.",
     ],
     ctas: [{ label: "Ver todas as perguntas", href: r.curso }],
   });
 };
 
-// L5 · dia 4 — Objeção (a garantia, o risco zero).
+// L5 · dia 4 — Objeção: a garantia.
 const launch5: SequenceTemplate = (input: SequenceEmailInput) => {
   const r = emailRoutes(input.ctx.baseUrl);
   return composeEmail({
     input,
     subject: "E se não for para você? A garantia responde",
-    eyebrow: "Garantia de risco zero",
-    title:
-      'Quinze dias para decidir, sem <em style="color:#f1bb41;font-style:italic;">letras miúdas</em>.',
-    titleText: "Quinze dias para decidir, sem letras miúdas.",
+    eyebrow: "Garantia",
+    title: `Você tem <em style="color:#f1bb41;font-style:italic;">${OFERTA.garantiaDias} dias</em> para decidir.`,
+    titleText: `Você tem ${OFERTA.garantiaDias} dias para decidir.`,
     paragraphs: [
       "A objeção mais honesta é: e se, ao entrar, eu concluir que não é o caminho certo agora? Para isso existe a garantia.",
-      "Você tem quinze dias após a compra para conhecer a turma por dentro — aulas, fórum e materiais. Se decidir que não é para você, basta pedir: devolvemos o valor integral, conforme a política publicada em /reembolso. É prazo superior ao mínimo legal de sete dias.",
-      "O risco de experimentar, portanto, é zero. O único custo real é ficar de fora da turma fundadora.",
+      `Você tem ${OFERTA.garantiaDias} dias após a compra para conhecer o curso por dentro. Se decidir que não é para você, basta pedir em “Minha conta”: o valor é devolvido integralmente, conforme a política publicada em /reembolso.`,
     ],
     ctas: [
-      { label: "Garantir minha vaga", href: r.curso },
+      { label: "Fazer minha inscrição", href: r.checkout },
       { label: "Ler a política de reembolso", href: r.reembolso },
     ],
   });
 };
 
-// L6 · dia 5 — Escassez real (o carrinho fecha).
+// L6 · dia 5 — Programa. Prazo ou bônus só entram aqui quando estiverem decididos e forem reais.
 const launch6: SequenceTemplate = (input: SequenceEmailInput) => {
   const r = emailRoutes(input.ctx.baseUrl);
   return composeEmail({
     input,
-    subject: "As inscrições fecham amanhã",
-    eyebrow: "Últimas horas",
+    subject: "O que você vai estudar, aula por aula",
+    eyebrow: "O programa",
     title:
-      'A turma fundadora <em style="color:#f1bb41;font-style:italic;">fecha</em> — e não reabre nesta condição.',
-    titleText: "A turma fundadora fecha — e não reabre nesta condição.",
+      'Da cadeia de custódia aos <em style="color:#f1bb41;font-style:italic;">julgados do STJ</em>.',
+    titleText: "Da cadeia de custódia aos julgados do STJ.",
     paragraphs: [
-      "Este é um aviso real, não um artifício. As inscrições da Edição Lançamento se encerram amanhã, e as vagas da turma fundadora são limitadas para preservar a escala humana do cohort.",
-      "Quando a turma fechar, o preço fundador e a condição de primeira turma não se repetem — os próximos cohorts entram com ticket cheio.",
-      "Se você acompanhou até aqui e faz sentido para o seu momento, este é o instante de decidir.",
+      "O curso segue uma ordem. Primeiro os fundamentos: o que é cadeia de custódia, quais são as etapas e o que torna a prova digital diferente das outras.",
+      "Depois, os meios de obtenção, as lacunas da lei, o que acontece quando a cadeia se quebra e para que serve o código hash.",
+      "Por fim, a jurisprudência: cada aula examina um julgado do STJ — os fatos, a tese e o que muda na prática.",
     ],
-    ctas: [{ label: "Inscrever-me agora", href: r.curso }],
+    ctas: [{ label: "Ver a ementa completa", href: r.curso }],
   });
 };
 
-// L7 · dia 6 — Fechamento (última chamada).
+// L7 · dia 6 — Encerramento da série.
 const launch7: SequenceTemplate = (input: SequenceEmailInput) => {
   const r = emailRoutes(input.ctx.baseUrl);
   return composeEmail({
     input,
-    subject: "Última chamada — o carrinho fecha hoje",
+    subject: "Meu último e-mail sobre o curso",
     eyebrow: "Encerramento",
     title:
-      'Hoje é o <em style="color:#f1bb41;font-style:italic;">último dia</em>.',
-    titleText: "Hoje é o último dia.",
+      'Este é o <em style="color:#f1bb41;font-style:italic;">último</em> e-mail desta série.',
+    titleText: "Este é o último e-mail desta série.",
     paragraphs: [
-      "As inscrições da Edição Lançamento se encerram hoje. Depois disso, a turma fundadora está formada e o carrinho fecha.",
-      "Se ainda restava uma dúvida, esta é a hora de resolvê-la: responda este e-mail e eu ajudo. Se a decisão já está tomada, o link abaixo leva direto à inscrição.",
-      "Seja qual for sua escolha, obrigado por acompanhar. Nos vemos — dentro da turma, ou no próximo Bastidor da Acusação.",
+      "Nos últimos dias eu mostrei o que é o curso, para quem ele serve e como funciona a garantia. Este é o último e-mail sobre o assunto.",
+      "Se ainda resta uma dúvida, responda este e-mail. Se a decisão já está tomada, o link abaixo leva direto à inscrição.",
+      "Seja qual for sua escolha, obrigado por acompanhar. Nos vemos no curso, ou no próximo Bastidor da Acusação.",
     ],
-    ctas: [{ label: "Garantir minha vaga antes de fechar", href: r.curso }],
+    ctas: [{ label: "Fazer minha inscrição", href: r.checkout }],
   });
 };
 

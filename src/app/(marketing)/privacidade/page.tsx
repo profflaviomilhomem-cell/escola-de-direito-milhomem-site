@@ -21,7 +21,7 @@ export default function PrivacidadePage() {
     <LegalPage
       eyebrow="LGPD · Lei 13.709/2018"
       title="Política de Privacidade"
-      lastUpdated="03 de dezembro de 2026"
+      lastUpdated="29 de dezembro de 2026"
       draftNotice="Documento em revisão pela assessoria jurídica. A redação final pode ajustar termos sem alterar a estrutura abaixo."
       sections={[
         {
@@ -63,9 +63,10 @@ export default function PrivacidadePage() {
                   cadastro de aluno, formulário de contato).
                 </li>
                 <li>
-                  <strong>Pagamento</strong>: dados de cartão e CPF/CNPJ
-                  tratados pela Eduzz, que processa a compra e entrega o curso;
-                  só recebemos nome, e-mail e a situação da compra.
+                  <strong>Pagamento</strong>: nome, e-mail, CPF/CNPJ, telefone
+                  e, no cartão, endereço de cobrança, enviados à Stone/Pagar.me
+                  para processar a compra. O número do cartão vai direto do seu
+                  navegador para ela e não passa pelos nossos servidores.
                 </li>
                 <li>
                   <strong>Navegação</strong>: páginas visitadas, origem
@@ -122,8 +123,7 @@ export default function PrivacidadePage() {
               </p>
               <ul className="mt-4 ml-6 list-disc space-y-2">
                 <li>
-                  Eduzz — processamento de pagamento e área de alunos (CNPJ
-                  próprio).
+                  Stone/Pagar.me — processamento de pagamento (CNPJ próprio).
                 </li>
                 <li>Resend — envio de e-mail transacional e newsletter.</li>
                 <li>Vercel — hospedagem da aplicação.</li>
@@ -172,7 +172,7 @@ export default function PrivacidadePage() {
                 base em cláusulas contratuais de proteção firmadas com cada
                 fornecedor e no consentimento específico, quando é essa a base
                 legal aplicável. Os dados de pagamento são processados pela
-                Eduzz, empresa brasileira, e não deixam o país por nossa
+                Stone, empresa brasileira, e não deixam o país por nossa
                 iniciativa.
               </p>
             </>

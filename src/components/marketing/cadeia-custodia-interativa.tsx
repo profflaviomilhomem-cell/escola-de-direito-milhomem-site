@@ -185,7 +185,8 @@ export function CadeiaCustodiaInterativa() {
 
       <p className="text-paper-600 mt-4 max-w-2xl text-sm">
         O efeito processual da ruptura — nulidade, desentranhamento ou perda de
-        valor probatório — se discute caso a caso. É o assunto das aulas 2 a 5.
+        valor probatório — se discute caso a caso. É o assunto da aula 7 e dos
+        julgados do STJ.
       </p>
     </section>
   );

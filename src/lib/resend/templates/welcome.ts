@@ -6,6 +6,8 @@
  * a Escola em primeiro plano, o cargo nunca como isca de venda.
  */
 
+import { OFERTA } from "@/config/vendas";
+
 import { composeEmail, emailRoutes } from "./layout";
 import type { SequenceEmailInput, SequenceTemplate } from "./types";
 
@@ -51,13 +53,13 @@ const welcome2: SequenceTemplate = (input: SequenceEmailInput) => {
     // `edicaoLancamentoVideoId`, marcado como "trocar quando houver vídeo da
     // edição"). Sai o vídeo do e-mail; volta quando o vídeo-convite for gravado.
     subject: "Quem escreve para você",
-    eyebrow: "Quem conduz a Escola",
+    eyebrow: "Quem dá as aulas",
     title:
       'Antes de seguirmos, deixe eu me <em style="color:#f1bb41;font-style:italic;">apresentar</em>.',
     titleText: "Antes de seguirmos, deixe eu me apresentar.",
     paragraphs: [
       "Sou Flávio Milhomem. Leciono Direito Penal e Processo Penal há trinta anos, sou autor de obras adotadas em graduação e em preparação para concursos, e me formei academicamente na Universidade Católica Portuguesa e na École Nationale de la Magistrature, na França.",
-      "Abri a Escola porque, em três décadas dentro do sistema de justiça criminal, vi a mesma lacuna se repetir: cursos que ensinam a teoria e não mostram como a acusação de fato se constrói.",
+      "A Escola nasceu porque, em três décadas dentro do sistema de justiça criminal, vi a mesma lacuna se repetir: cursos que ensinam a teoria e não mostram como a acusação de fato se constrói.",
       "A trajetória completa, com credenciais verificáveis e os vínculos institucionais descritos com transparência, está na página Sobre.",
     ],
     ctas: [{ label: "Ler a biografia", href: r.sobre }],
@@ -83,41 +85,41 @@ const welcome3: SequenceTemplate = (input: SequenceEmailInput) => {
   });
 };
 
-// E4 · dia 7 — O que é a Edição Lançamento (pré-apresentação).
+// E4 · dia 7 — O curso (apresentação).
 const welcome4: SequenceTemplate = (input: SequenceEmailInput) => {
   const r = emailRoutes(input.ctx.baseUrl);
   return composeEmail({
     input,
-    subject: "O que é a Edição Lançamento da Escola",
-    eyebrow: "Edição Lançamento",
+    subject: "O curso de prova digital da Escola",
+    eyebrow: "Curso gravado",
     title:
-      'O primeiro cohort da Escola já tem <em style="color:#f1bb41;font-style:italic;">forma</em>.',
-    titleText: "O primeiro cohort da Escola já tem forma.",
+      'O que há dentro de <em style="color:#f1bb41;font-style:italic;">Prova Digital no Processo Penal</em>.',
+    titleText: "O que há dentro de Prova Digital no Processo Penal.",
     paragraphs: [
-      "A Edição Lançamento é o cohort inaugural: Prova Digital no Processo Penal, em doze semanas, sobre cadeia de custódia e prova digital pela perspectiva da acusação.",
-      "Não é videoteca. É turma com início e fim definidos, trilha semanal, fórum por aula com resposta do professor e encontros ao vivo. Você estuda com outros alunos e com acesso a mim na cadência do programa.",
-      "Ainda não estou abrindo inscrições — quero que você conheça a proposta antes. A ementa completa, o cronograma e o formato estão na página do curso.",
+      "O curso da Escola trata de um problema concreto: quando uma prova digital vale, e quando ela cai. Prints, extrações de celular, interceptações, mídias — e o caminho que cada uma precisa percorrer até o processo.",
+      `São ${OFERTA.aulas} aulas gravadas (${OFERTA.cargaHoraria}), com slides. Começa pela cadeia de custódia, passa pelos meios de obtenção e pelo código hash, e termina em julgados do STJ, um por aula.`,
+      `Você assiste no seu ritmo, por ${OFERTA.acessoMeses} meses. A ementa completa está na página do curso.`,
     ],
-    ctas: [{ label: "Conhecer a Edição Lançamento", href: r.curso }],
+    ctas: [{ label: "Ver a ementa", href: r.curso }],
   });
 };
 
-// E5 · dia 10 — Convite para a lista de espera (opt-in adicional).
+// E5 · dia 10 — Para quem é, e para quem não é.
 const welcome5: SequenceTemplate = (input: SequenceEmailInput) => {
   const r = emailRoutes(input.ctx.baseUrl);
   return composeEmail({
     input,
-    subject: "Quer prioridade na turma fundadora?",
-    eyebrow: "Lista de espera · turma fundadora",
+    subject: "Este curso é para você?",
+    eyebrow: "Antes de decidir",
     title:
-      'As vagas da turma fundadora são <em style="color:#f1bb41;font-style:italic;">limitadas</em>.',
-    titleText: "As vagas da turma fundadora são limitadas.",
+      'Para quem é — e para quem <em style="color:#f1bb41;font-style:italic;">não</em> é.',
+    titleText: "Para quem é — e para quem não é.",
     paragraphs: [
-      "A Edição Lançamento abre com um número reduzido de vagas — o suficiente para manter escala humana, fórum vivo e resposta do professor em até 72 horas.",
-      "Você já está na lista que recebe o aviso primeiro: quando as inscrições abrirem, este e-mail chega antes de qualquer anúncio público. Não precisa fazer nada para garantir isso.",
-      "Se quiser conhecer o programa com calma antes, a ementa completa e o formato estão na página do curso. E se preferir apenas acompanhar o Bastidor da Acusação, também está ótimo — você continua recebendo as edições quinzenais.",
+      "É para quem atua, ou quer atuar, no processo penal e precisa discutir prova digital com método: advogados criminalistas, delegados, membros do Ministério Público e magistrados.",
+      "Não é preparatório para concurso, e não ensina a operar programa de perícia. É um curso jurídico: conceitos, lei e jurisprudência.",
+      "Se fizer sentido, a página do curso tem a ementa e as condições. Se preferir só acompanhar o Bastidor da Acusação, também está ótimo — você continua recebendo as edições quinzenais.",
     ],
-    ctas: [{ label: "Conhecer a Edição Lançamento", href: r.curso }],
+    ctas: [{ label: "Conhecer o curso", href: r.curso }],
   });
 };
 

@@ -447,7 +447,7 @@ export function Dossie3D({ compact = false }: Dossie3DProps) {
               DOSSIÊ <strong className="text-[#1a0f05]">Nº 001</strong>
             </div>
             <div className="text-right">
-              CLASSIFICAÇÃO <strong className="text-[#1a0f05]">COHORT I</strong>
+              CLASSIFICAÇÃO <strong className="text-[#1a0f05]">GRAVADO</strong>
             </div>
           </div>
 

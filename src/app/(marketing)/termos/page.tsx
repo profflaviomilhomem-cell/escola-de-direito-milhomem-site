@@ -21,7 +21,7 @@ export default function TermosPage() {
     <LegalPage
       eyebrow="Contrato de uso"
       title="Termos de Uso"
-      lastUpdated="03 de dezembro de 2026"
+      lastUpdated="29 de dezembro de 2026"
       draftNotice="Documento em revisão pela assessoria jurídica. A redação final pode ajustar termos sem alterar a estrutura abaixo."
       sections={[
         {
@@ -57,7 +57,7 @@ export default function TermosPage() {
           body: (
             <p>
               O acesso ao conteúdo (aulas, materiais e certificado) é feito pela
-              área de alunos da Eduzz e vale pelo prazo informado na página de
+              área do aluno deste site e vale pelo prazo informado na página de
               cada curso — no curso Prova Digital no Processo Penal, 12 meses a
               partir da compra.
             </p>
@@ -69,9 +69,9 @@ export default function TermosPage() {
           title: "Pagamentos e assinaturas",
           body: (
             <p>
-              Os pagamentos são processados pela Eduzz e podem ser feitos em
-              cartão de crédito, PIX ou boleto. A nota e o comprovante da compra
-              são enviados pela Eduzz para o e-mail informado na compra.
+              Os pagamentos são processados pela Stone e podem ser feitos em
+              cartão de crédito, PIX ou boleto. A situação do pedido fica
+              disponível em “Minha conta”, na área do aluno.
             </p>
           ),
         },

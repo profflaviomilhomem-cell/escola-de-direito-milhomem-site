@@ -12,7 +12,7 @@
     {
       "number": 1,
       "slug": "aula-01",
-      "title": "Introdução à prova digital e cadeia de custódia",
+      "title": "Cadeia de custódia: conceito e finalidades",
       "pptxTitle": "PROVA DIGITAL",
       "video": {
         "path": "/curso/provas-digitais/aula-01/video.mp4",
@@ -36,7 +36,7 @@
     {
       "number": 2,
       "slug": "aula-02",
-      "title": "Cadeia de custódia — reconhecimento, isolamento e fixação",
+      "title": "As etapas da cadeia de custódia",
       "pptxTitle": "PROVA DIGITAL",
       "video": {
         "path": "/curso/provas-digitais/aula-02/video.mp4",
@@ -60,7 +60,7 @@
     {
       "number": 3,
       "slug": "aula-03",
-      "title": "Coleta, acondicionamento e transporte da prova",
+      "title": "Conceito e natureza jurídica da prova digital",
       "pptxTitle": "PROVA DIGITAL",
       "video": {
         "path": "/curso/provas-digitais/aula-03/video.mp4",
@@ -84,7 +84,7 @@
     {
       "number": 4,
       "slug": "aula-04",
-      "title": "Laudo pericial e integridade (hash)",
+      "title": "Fontes e características da prova digital",
       "pptxTitle": "PROVA DIGITAL",
       "video": {
         "path": "/curso/provas-digitais/aula-04/video.mp4",
@@ -108,7 +108,7 @@
     {
       "number": 5,
       "slug": "aula-05",
-      "title": "Prova digital no CPP pós-Lei 13.964/2019",
+      "title": "Meios de obtenção da prova digital",
       "pptxTitle": "PROVA DIGITAL",
       "video": {
         "path": "/curso/provas-digitais/aula-05/video.mp4",
@@ -132,7 +132,7 @@
     {
       "number": 6,
       "slug": "aula-06",
-      "title": "Mensagens, prints e metadados",
+      "title": "As lacunas legais da prova digital",
       "pptxTitle": "PROVA DIGITAL",
       "video": {
         "path": "/curso/provas-digitais/aula-06/video.mp4",
@@ -156,7 +156,7 @@
     {
       "number": 7,
       "slug": "aula-07",
-      "title": "WhatsApp e aplicativos de mensagem",
+      "title": "Consequências da quebra da cadeia de custódia",
       "pptxTitle": "PROVA DIGITAL",
       "video": {
         "path": "/curso/provas-digitais/aula-07/video.mp4",
@@ -180,7 +180,7 @@
     {
       "number": 8,
       "slug": "aula-08",
-      "title": "Interceptação e prova derivada",
+      "title": "Código hash, duplicação forense e blockchain",
       "pptxTitle": "PROVA DIGITAL",
       "video": {
         "path": "/curso/provas-digitais/aula-08/video.mp4",
@@ -204,7 +204,7 @@
     {
       "number": 9,
       "slug": "aula-09",
-      "title": "Prova digital em crimes patrimoniais e violentos",
+      "title": "Interceptações extraviadas sob custódia estatal (HC 160.662/RJ)",
       "pptxTitle": "PROVA DIGITAL",
       "video": {
         "path": "/curso/provas-digitais/aula-09/video.mp4",
@@ -228,7 +228,7 @@
     {
       "number": 10,
       "slug": "aula-10",
-      "title": "Valoração da prova digital pelo juiz",
+      "title": "Prints de celular sem salvaguardas técnicas (AgRg no HC 828.054/RN)",
       "pptxTitle": "PROVA DIGITAL",
       "video": {
         "path": "/curso/provas-digitais/aula-10/video.mp4",

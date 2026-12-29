@@ -31,7 +31,9 @@ export default async function CheckoutPage({ params }: Props) {
 
   const session = await getSessionFromCookies();
   if (!session) {
-    redirect(`/entrar?from=${encodeURIComponent(`/checkout/${slug}`)}`);
+    // Quem compra quase sempre ainda não tem conta: cai no cadastro, que tem
+    // o atalho "Já tem conta? Entrar" e devolve ao checkout nos dois casos.
+    redirect(`/cadastro?from=${encodeURIComponent(`/checkout/${slug}`)}`);
   }
 
   const hasAccess = await userHasAccess(session.sub, slug);
@@ -67,9 +69,8 @@ export default async function CheckoutPage({ params }: Props) {
             Pagamento online temporariamente indisponível.
           </p>
           <p className="text-paper-700 mt-2">
-            A integração Pagar.me ainda não está configurada neste ambiente.
-            Entre em contato ou use a lista de espera enquanto finalizamos a
-            chave de API.
+            As inscrições ainda não abriram. Entre na lista de espera pela
+            página do curso e você é avisado primeiro.
           </p>
           <Link
             href={`/cursos/${slug}`}
